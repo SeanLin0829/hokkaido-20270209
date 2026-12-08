@@ -1160,6 +1160,32 @@ button {
   color: var(--color-ink-2);
 }
 
+.open-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.open-badge--now {
+  background: var(--color-accent-2-soft);
+  border-color: color-mix(in oklab, var(--color-accent-2) 45%, transparent);
+  color: var(--color-accent-2);
+}
+
+.open-badge--soon {
+  background: var(--color-accent-soft);
+  border-color: color-mix(in oklab, var(--color-accent) 45%, transparent);
+  color: var(--color-accent-hi);
+}
+
 .check-row__date {
   padding: var(--space-3xs) var(--space-sm);
   border-radius: var(--radius-pill);
@@ -1405,7 +1431,7 @@ button {
           <p class="hero__lede">2027/2/9 至 2/14，鎖定 8 大必去景點：大通雪祭、洞爺湖羊蹄山、北海道神宮、小樽運河與定山溪雪見泛舟。</p>
           <div class="hero__actions">
             <a class="btn" href="#itinerary">查看每日時間軸</a>
-            <a class="btn btn--quiet" href="#bookings">9 項必辦預約</a>
+            <a class="btn btn--quiet" href="#bookings">10 項必辦預約</a>
           </div>
         </div>
 
@@ -2333,29 +2359,30 @@ button {
       </div>
     </section>
 
-    <!-- Pre-trip Bookings (9 items with P0 / P1 / P2) -->
+    <!-- Pre-trip Bookings (10 items ordered by open date, P0 / P1 / P2) -->
     <section class="section" id="bookings">
       <div class="container">
         <div class="section__head">
           <div>
-            <h2 class="section__title">行前必辦預約搶票總表</h2>
-            <p class="section__sub">依搶手程度分為 P0、P1、P2 共 9 項，打勾進度自動儲存在本機瀏覽器。</p>
+            <h2 class="section__title">行前必辦預約搶票時間軸</h2>
+            <p class="section__sub">以 2026/12/8 為基準按開搶時間排序，共 10 項，打勾進度自動儲存在本機瀏覽器。</p>
           </div>
-          <span class="checklist-status" id="booking-progress" role="status" aria-live="polite">已完成 0 / 9 項</span>
+          <span class="checklist-status" id="booking-progress" role="status" aria-live="polite">已完成 0 / 10 項</span>
         </div>
 
         <div class="glass checklist-panel">
           <ul class="checklist" id="booking-list">
             <li>
-              <label class="check-row" data-book-id="v2-otaru-boat">
+              <label class="check-row" data-book-id="v2-toya-tour">
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge open-badge--now">現在即可訂（12/8 起）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
-                    <span class="check-row__title">小樽運河夜間遊覽船</span>
-                    <span class="check-row__date">2/12 17:00 - 17:30</span>
+                    <span class="check-row__title">洞爺湖＋羊蹄山 Day Tour</span>
+                    <span class="check-row__date">2027/2/10 三</span>
                   </span>
-                  <span class="check-row__detail">管道：小樽運河クルーズ官網。雪燈之路最搶手，開放即搶，需提前 15 - 30 分報到。</span>
+                  <span class="check-row__detail">規則：冬季團已開賣｜管道：Klook / KKday。確認為「大通公園集合」且含洞爺湖與羊蹄山。</span>
                 </span>
               </label>
             </li>
@@ -2365,53 +2392,27 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge open-badge--now">現在即可訂（12/8 起）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
                     <span class="check-row__title">定山溪雪見泛舟</span>
-                    <span class="check-row__date">2/13 11:30 或 12:00 場</span>
+                    <span class="check-row__date">2027/2/13 六 11:30 / 12:00</span>
                   </span>
-                  <span class="check-row__detail">管道：Friluftsliv 官網 / Klook / Veltra。2 月旺季熱門，建議提前 1 至 2 個月卡位。</span>
+                  <span class="check-row__detail">規則：冬季開季即開放｜管道：Friluftsliv 官網 / Klook / Veltra。2 月週六場次搶手，早訂早鎖定 11:30 或 12:00 場。</span>
                 </span>
               </label>
             </li>
 
             <li>
-              <label class="check-row" data-book-id="v2-kappa-liner">
+              <label class="check-row" data-book-id="v2-otaru-boat">
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge open-badge--now">現在先查與搶（12 月）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
-                    <span class="check-row__title">河童 Liner 號往返巴士</span>
-                    <span class="check-row__date">2/13 去 10:03 / 回 15:25 或 16:10</span>
+                    <span class="check-row__title">小樽運河夜間遊覽船</span>
+                    <span class="check-row__date">2027/2/12 五 17:00 - 17:30</span>
                   </span>
-                  <span class="check-row__detail">管道：定鐵巴士（jotetsu）官網。全便預約制（前 1 個月開放至前日 17:00 截止），網購每趟省 ¥240。</span>
-                </span>
-              </label>
-            </li>
-
-            <li>
-              <label class="check-row" data-book-id="v2-toya-tour">
-                <input class="check-row__box" type="checkbox">
-                <span class="check-row__body">
-                  <span class="check-row__top">
-                    <span class="prio-pill prio-pill--p0">P0</span>
-                    <span class="check-row__title">洞爺湖＋羊蹄山 Day Tour</span>
-                    <span class="check-row__date">2/10 週三</span>
-                  </span>
-                  <span class="check-row__detail">管道：Klook / KKday。確認為「大通公園集合」且含洞爺湖與羊蹄山，提前 1 至 2 個月預訂。</span>
-                </span>
-              </label>
-            </li>
-
-            <li>
-              <label class="check-row" data-book-id="v2-yazawa">
-                <input class="check-row__box" type="checkbox">
-                <span class="check-row__body">
-                  <span class="check-row__top">
-                    <span class="prio-pill prio-pill--p0">P0</span>
-                    <span class="check-row__title">焼肉矢澤 札幌</span>
-                    <span class="check-row__date">2/10 19:30 或 20:00</span>
-                  </span>
-                  <span class="check-row__detail">管道：TableCheck 或電話。拒絕 AutoReserve，預約 19:30 後防雪地大巴誤點。</span>
+                  <span class="check-row__detail">規則：官網無固定月數限制，開季即售｜管道：小樽運河クルーズ官網。現在先看 2 月行事曆是否已開，需提前 15 - 30 分報到。</span>
                 </span>
               </label>
             </li>
@@ -2421,11 +2422,27 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge open-badge--now">現在即可訂（12 月）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
                     <span class="check-row__title">氷雪の門（冰雪之門）</span>
-                    <span class="check-row__date">2/11 18:30</span>
+                    <span class="check-row__date">2027/2/11 四 18:30</span>
                   </span>
-                  <span class="check-row__detail">管道：氷雪の門官網或電話。2/11 假日一級戰區，建議提前 3 至 4 週訂（不收當日網約）；備案訂飯店旁札幌螃蟹本家。</span>
+                  <span class="check-row__detail">規則：無固定月數限制｜管道：氷雪の門官網或電話。2/11 假日與雪祭最終日包廂極易提早 1 個月以上額滿（不收當日網約）；備案訂飯店旁札幌螃蟹本家。</span>
+                </span>
+              </label>
+            </li>
+
+            <li>
+              <label class="check-row" data-book-id="v2-yazawa">
+                <input class="check-row__box" type="checkbox">
+                <span class="check-row__body">
+                  <span class="check-row__top">
+                    <span class="open-badge open-badge--soon">12/12 先查（未開則 1/10）</span>
+                    <span class="prio-pill prio-pill--p0">P0</span>
+                    <span class="check-row__title">焼肉矢澤 札幌</span>
+                    <span class="check-row__date">2027/2/10 三 19:30 / 20:00</span>
+                  </span>
+                  <span class="check-row__detail">規則：依店家設定（多為 60 天或 30 天前）｜管道：TableCheck。明文拒絕 AutoReserve；訂 19:30 後防大巴雪地誤點。</span>
                 </span>
               </label>
             </li>
@@ -2435,11 +2452,42 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge open-badge--soon">12/13 先查（未開則 1/11）</span>
                     <span class="prio-pill prio-pill--p1">P1</span>
                     <span class="check-row__title">とんかつ恭平</span>
-                    <span class="check-row__date">2/11 11:30</span>
+                    <span class="check-row__date">2027/2/11 四 11:30</span>
                   </span>
-                  <span class="check-row__detail">管道：TableCheck。遲到逾 15 分視同取消；若沒訂位須 11:05 到場排第一輪。</span>
+                  <span class="check-row__detail">規則：依店家設定（多為 60 天或 30 天前）｜管道：TableCheck。遲到逾 15 分視同取消；沒訂位須 11:05 排第一輪。</span>
+                </span>
+              </label>
+            </li>
+
+            <li>
+              <label class="check-row" data-book-id="v2-useat">
+                <input class="check-row__box" type="checkbox">
+                <span class="check-row__body">
+                  <span class="check-row__top">
+                    <span class="open-badge">2027/1/9 起（台灣 09:00）</span>
+                    <span class="prio-pill prio-pill--p2">P2</span>
+                    <span class="check-row__title">JR 快速 Airport u-Seat 指定席</span>
+                    <span class="check-row__date">2/9、2/12、2/14</span>
+                  </span>
+                  <span class="check-row__detail">規則：乘車日 1 個月前日本 10:00｜管道：えきねっと / JR 窗口。2/9 票於 1/9、2/12 票於 1/12、2/14 票於 1/14 開賣（えきねっと可再提前 1 週事前受付）。</span>
+                </span>
+              </label>
+            </li>
+
+            <li>
+              <label class="check-row" data-book-id="v2-kappa-liner">
+                <input class="check-row__box" type="checkbox">
+                <span class="check-row__body">
+                  <span class="check-row__top">
+                    <span class="open-badge open-badge--soon">2027/1/13（準時設鬧鐘）</span>
+                    <span class="prio-pill prio-pill--p0">P0</span>
+                    <span class="check-row__title">河童 Liner 號往返巴士</span>
+                    <span class="check-row__date">2027/2/13 去 10:03 / 回 15:25 或 16:10</span>
+                  </span>
+                  <span class="check-row__detail">規則：乘車日 1 個月前開放（至前日 17:00 止）｜管道：定鐵巴士官網。全便預約制，網路預購單程 ¥1,460（省 ¥240）。</span>
                 </span>
               </label>
             </li>
@@ -2449,11 +2497,12 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge">2027/1/13（約 1 個月前）</span>
                     <span class="prio-pill prio-pill--p1">P1</span>
                     <span class="check-row__title">Vaisselle Parfait SABO</span>
-                    <span class="check-row__date">2/13 20:15 - 20:30</span>
+                    <span class="check-row__date">2027/2/13 六 20:15 - 20:30</span>
                   </span>
-                  <span class="check-row__detail">管道：官方 IG @sabo.sapporo 連結。低消 1 甜點加 1 飲品加 10% 服務費，座位極少必訂。</span>
+                  <span class="check-row__detail">規則：依官方行事曆開放｜管道：官方 IG @sabo.sapporo 連結。低消 1 甜點加 1 飲品加 10% 服務費，座位極少必訂。</span>
                 </span>
               </label>
             </li>
@@ -2463,11 +2512,12 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
+                    <span class="open-badge">2027/2/5（出發前 1 週）</span>
                     <span class="prio-pill prio-pill--p2">P2</span>
                     <span class="check-row__title">ちいかわもぐもぐ本舗 小樽店</span>
-                    <span class="check-row__date">2/12 週五</span>
+                    <span class="check-row__date">2027/2/12 五</span>
                   </span>
-                  <span class="check-row__detail">管道：官方網站 / 官方 LINE / X。旺季可能實施事前數位整理券，出發前 1 週務必確認。</span>
+                  <span class="check-row__detail">規則：依旺季公告｜管道：官方網站 / 官方 LINE / X。確認該週是否實施事前數位整理券入場。</span>
                 </span>
               </label>
             </li>
