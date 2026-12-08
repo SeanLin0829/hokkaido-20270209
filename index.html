@@ -2306,19 +2306,11 @@ button {
         });
       }
 
-      var itinerarySection = document.getElementById('itinerary');
-
       dayTabs.forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.preventDefault();
           state.day = btn.getAttribute('data-day-target');
           applyView();
-          if (itinerarySection) {
-            var rect = itinerarySection.getBoundingClientRect();
-            if (rect.top < 0) {
-              itinerarySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          }
         });
       });
 
