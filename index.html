@@ -11,12 +11,12 @@
   <script>document.documentElement.classList.add('js');</script>
   <style>
 /* Hallmark · v2.0.0 · theme: dusk (by request) · dusk: ridge/periwinkle-apricot/glass · genre: modern-minimal · posture: committed · paper: dark 17.5 268 · display: grotesk-sans Wix Madefor Display · accent: cool 274 · hero: full-bleed ridge photograph with fog scrim and smoked-glass countdown · nav: slate-glass-bar · footer: quiet-colophon · job: visit */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, structured v2's door-to-door transit notes and 9 tiered bookings inside Dusk's calm slate and two-signal grammar without crowding any card */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, structured v2's door-to-door transit notes and 10 tiered bookings inside Dusk's calm slate and two-signal grammar without crowding any card */
 /* Hallmark · answered F4 · single filled periwinkle primary CTA (.btn); active day tab and filter pills use quiet surface highlights */
 /* Hallmark · answered F6 · countdown figures and timeline hours set in tabular-nums */
 /* Hallmark · answered F7 · pill radius reserved for interactive controls, filter chips, transport tags, and map pins */
 /* Hallmark · dismissed 29 · smoked glass with backdrop-filter blur and lit top edge is the signature material of the Dusk theme */
-/* Hallmark · dismissed 58 · six-day Hokkaido itinerary reference with door-to-door transit times and 9 bookings; day switcher shows one day at a time */
+/* Hallmark · dismissed 58 · six-day Hokkaido itinerary reference with door-to-door transit times and 10 bookings; day switcher shows one day at a time */
 /* Hallmark · dismissed 69 · 12:00 and 17:00 are distinct real schedule times across arrival, festival lighting, rafting, and dinner slots */
 
 :root {
@@ -1462,6 +1462,91 @@ button {
   max-width: 60ch;
 }
 
+/* Walk-in Dining Tactical Table */
+.dining-guide {
+  margin-top: var(--space-2xl);
+  overflow: hidden;
+}
+
+.dining-guide__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--line-glass);
+}
+
+.dining-guide__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+}
+
+.dining-guide__sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.dining-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dining-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.dining-table th {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-muted);
+  border-bottom: var(--rule-hair) solid var(--line-glass);
+  white-space: nowrap;
+}
+
+.dining-table td {
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-ink-2);
+  border-top: var(--rule-hair) solid var(--line-glass-soft);
+  vertical-align: top;
+}
+
+.dining-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.dining-table td:first-child {
+  font-weight: 500;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.pay-warn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-2-soft);
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent-2) 38%, transparent);
+  color: var(--color-accent-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pay-ok {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
 /* Footer */
 .site-footer {
   margin-top: var(--space-section);
@@ -1556,8 +1641,14 @@ button {
   .flight-card,
   .event,
   .check-row,
-  .tip-card {
+  .tip-card,
+  .dining-guide__head {
     padding: var(--space-lg);
+  }
+
+  .dining-table th,
+  .dining-table td {
+    padding: var(--space-sm) var(--space-md);
   }
 
   .timeline {
@@ -1729,7 +1820,7 @@ button {
             </div>
             <p class="flight-card__time">12:00 抵達新千歲機場 (CTS)</p>
             <p class="flight-card__route">入境提行李（60 - 90 分）→ 搭 JR 快速 Airport（33 - 40 分）→ 札幌站南口／24 號出口電梯拖行李（6 - 8 分）→ Hotel Forza</p>
-            <p class="flight-card__note">提醒：建議加購 u-Seat 指定席（¥840 - ¥1,000）放行李；2/9 日落約 17:15，15:15 即可先衝大通雪祭。</p>
+            <p class="flight-card__note">提醒：建議加購 u-Seat 指定席（¥840 - ¥1,000）放行李；寄放行李後 15:20 直奔地下連通的根室花丸 miredo 店，16:35 剛好銜接大通雪祭日景與 17:15 日落點燈。</p>
           </article>
 
           <article class="flight-card">
@@ -1762,7 +1853,7 @@ button {
           </div>
           <div class="base-strip__item">
             <span class="base-strip__label">票券與付款策略</span>
-            <span class="base-strip__value">市區全程刷 Suica / ICOCA / Kitaca；定山溪河童 Liner 號線上預約刷卡；三角市場、神宮茶屋與熊牧場飼料備妥日幣現金。</span>
+            <span class="base-strip__value">市區刷 Suica / ICOCA / Kitaca；定山溪河童 Liner 號線上預約刷卡；Day 1（Suage+ 本店）、Day 4（小樽三角市場）、Day 5（麺屋 雪風）與神宮茶屋務必備妥充足日圓現金。</span>
           </div>
         </div>
       </div>
@@ -1826,9 +1917,9 @@ button {
           <div class="day-banner">
             <div>
               <p class="day-banner__date">Day 1｜2027/2/9（二）平日</p>
-              <h3 class="day-banner__title">抵達札幌 ＋ 大通公園雪祭日景與點燈 ＋ 薄野美食</h3>
+              <h3 class="day-banner__title">抵達札幌 → 根室花丸壽司 → 大通雪祭日景＆點燈 → Suage+ 湯咖哩</h3>
             </div>
-            <span class="day-banner__cost">預估交通費：¥1,230（JR 快速）＋ 地鐵 ¥210 - ¥420</span>
+            <span class="day-banner__cost">預估交通費：¥1,230（JR 快速 Airport）＋ 地鐵 ¥210 - ¥420</span>
           </div>
 
           <ol class="timeline">
@@ -1842,7 +1933,7 @@ button {
                 <span class="transit-tag">JR 快速 Airport 33 - 40 分</span>
                 <span class="transit-tag transit-tag--walk">24 號出口電梯拖行李 6 - 8 分</span>
               </div>
-              <h4 class="event__title">新千歲機場入境 → Hotel Forza Sapporo 寄放與入住</h4>
+              <h4 class="event__title">新千歲機場入境 → Hotel Forza Sapporo 寄放／入住</h4>
               <p class="event__desc">由新千歲機場搭 JR 快速 Airport 至札幌站，從南口或東豐線 24 號出口電梯出站拖行李至飯店。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=New+Chitose+Airport" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>新千歲機場</a>
@@ -1850,29 +1941,7 @@ button {
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>雪祭入境與領行李抓 60 至 90 分鐘；建議加購 u-Seat 指定席（¥840 - ¥1,000）放行李。</span>
-              </div>
-            </li>
-
-            <li class="event" data-cat="sight">
-              <span class="event__node" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
-              </span>
-              <div class="event__top">
-                <span class="event__time">15:15 - 16:45</span>
-                <span class="cat-badge">景點</span>
-                <span class="must-badge">必去</span>
-                <span class="transit-tag">東豐線 1 站 / チ・カ・ホ 12 - 15 分</span>
-              </div>
-              <h4 class="event__title">大通公園（札幌雪祭主會場）＋ Kinotoya Bake Pole Town</h4>
-              <p class="event__desc">飯店從東豐線 24 號出口進地下，搭 1 站至大通或直走チ・カ・ホ至西 4 - 7 會場；趁平日先看雪像日景並準備迎接約 17:15 日落點燈。</p>
-              <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>大通公園</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=KINOTOYA+BAKE+POLE+TOWN+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Kinotoya Bake Pole Town</a>
-              </div>
-              <div class="event__alert">
-                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>Pole Town 位於大通地下街（10:00 - 20:00，外帶起司塔與霜淇淋）；上廁所吹暖氣直接下地下街或百貨。</span>
+                <span>雪祭入境＋領行李抓 60 - 90 分；建議加購 u-Seat 指定席（¥840 - ¥1,000）放行李。</span>
               </div>
             </li>
 
@@ -1881,20 +1950,19 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0M9 4v4M15 4v4M8 20h8"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">17:00 - 18:45</span>
+                <span class="event__time">15:20 - 16:30</span>
                 <span class="cat-badge">用餐</span>
                 <span class="must-badge">必去</span>
-                <span class="transit-tag transit-tag--walk">地下街至薄野＋步行 12 - 15 分</span>
+                <span class="transit-tag transit-tag--walk">チ・カ・ホ地下直通 5 - 6 分免吹雪</span>
               </div>
-              <h4 class="event__title">晚餐：Suage+ Soup Curry（南4西5 都志松大樓 2F）</h4>
-              <p class="event__desc">沿 Pole Town 地下街走到底至薄野站（6 - 8 分）再雪地步行 4 - 6 分抵達，第一晚吃熱湯咖哩暖胃又不沾油煙。</p>
+              <h4 class="event__title">遲來的午餐：根室花丸迴轉壽司（大同生命大樓 miredo 店 B1F）</h4>
+              <p class="event__desc">飯店寄放行李後由東豐線 24 號出口進地下步行空間チ・カ・ホ直通 miredo（11:00 - 22:00 無中休）；點 6 - 7 分飽留胃給晚餐。</p>
               <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Suage%2B+Soup+Curry+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Suage+ 本店</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Suage4+miredo+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>備案：Suage4 (miredo)</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+miredo+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>根室花丸 miredo 店</a>
               </div>
-              <div class="event__alert event__alert--warn">
-                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>提早於 16:45 - 17:00 抽整理券避開 18:00 後 60 分人龍，掃 QR Code 看叫號；若爆滿可轉戰分店 Suage4（miredo）。</span>
+              <div class="event__alert">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+                <span>先用門口多語觸控機抽券並掃 QR 綁 LINE 叫號（若要等 30 - 40 分可先去大通看雪像）；現金／刷卡／IC 皆可。</span>
               </div>
             </li>
 
@@ -1903,18 +1971,42 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">19:00 - 20:15</span>
+                <span class="event__time">16:35 - 18:30</span>
                 <span class="cat-badge">景點</span>
-                <span class="transit-tag transit-tag--walk">薄野核心區步行 5 - 8 分</span>
+                <span class="must-badge">必去</span>
+                <span class="transit-tag transit-tag--walk">miredo 地下道步行 5 - 8 分</span>
               </div>
-              <h4 class="event__title">補拍大通雪祭光雕夜景 或 順逛薄野冰雕會場</h4>
-              <p class="event__desc">餐後散步欣賞夜間光雕與晶瑩冰雕作品。</p>
+              <h4 class="event__title">大通公園（札幌雪祭主會場）＋ 順買 KINOTOYA BAKE POLE TOWN</h4>
+              <p class="event__desc">由 miredo 走地下道至大通西 4 - 7 會場，一次看日景雪像＋2/9 日落（約 17:15）後光雕點燈，剛好散步消化 2 小時。</p>
               <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>薄野冰雕會場</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>大通公園</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=KINOTOYA+BAKE+POLE+TOWN+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>KINOTOYA BAKE POLE TOWN</a>
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>看光雕站著不動極冷，鞋底暖暖包必貼。</span>
+                <span>上廁所吹暖氣直接下地下街或百貨；看光雕站著不動極冷，鞋底暖暖包必貼。</span>
+              </div>
+            </li>
+
+            <li class="event" data-cat="dining">
+              <span class="event__node" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0M9 4v4M15 4v4M8 20h8"/></svg>
+              </span>
+              <div class="event__top">
+                <span class="event__time">18:45 - 20:00</span>
+                <span class="cat-badge">用餐</span>
+                <span class="must-badge">必去</span>
+                <span class="transit-tag transit-tag--walk">POLE TOWN 地下街至薄野＋步行 12 - 15 分</span>
+              </div>
+              <h4 class="event__title">晚餐：Suage+ Soup Curry（南4西5 都志松大樓 2F）</h4>
+              <p class="event__desc">大通沿 POLE TOWN 地下街走到底至薄野站（6 - 8 分）再雪地步行 4 - 6 分抵達，第一晚吃熱湯咖哩暖胃。</p>
+              <div class="map-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Suage%2B+Soup+Curry+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Suage+ 本店</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Suage2+Soup+Curry+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>備案：Suage2（步行 1 分）</a>
+              </div>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>本店無預約、無抽號機（2F 樓梯現場排隊）且不收信用卡（只收現金／PayPay）！樓梯間冷須保暖；若排逾 1 小時可轉戰步行 1 分鐘的隔壁分店 Suage2。</span>
               </div>
             </li>
 
@@ -1925,18 +2017,19 @@ button {
               <div class="event__top">
                 <span class="event__time">20:15 - 21:30</span>
                 <span class="cat-badge">用餐</span>
-                <span class="transit-tag transit-tag--walk">步行 6 - 8 分</span>
+                <span class="transit-tag transit-tag--walk">Suage+ 步行 6 - 8 分</span>
                 <span class="transit-tag">東豐線回飯店 12 - 15 分</span>
               </div>
-              <h4 class="event__title">選配甜點：Parfaiteria PaL（南4西2 6F）</h4>
-              <p class="event__desc">結束後由東豐線「豐水薄野→さっぽろ」搭 2 站經 24 號出口返抵飯店。</p>
+              <h4 class="event__title">甜點：Parfaiteria PaL（南4西2 6F）＋ 逛薄野冰雕</h4>
+              <p class="event__desc">從 Suage+ 雪地步行約 350m（6 - 8 分），剛好卡在 20:30 續攤高峰前入場並順逛薄野冰雕；結束後搭東豐線「豐水薄野→さっぽろ」2 站經 24 號出口回飯店（12 - 15 分）。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Parfaiteria+PaL+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Parfaiteria PaL</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E3%83%91%E3%83%95%E3%82%A7%E3%83%86%E3%83%AA%E3%82%A2+%E3%83%9F%E3%83%AB+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>備案：パフェテリア ミル</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Susukino+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>薄野冰雕會場</a>
               </div>
               <div class="event__alert event__alert--backup">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 12a8 8 0 0 1-13.7 5.6L4 15"/></svg>
-                <span>一般座不可預約，若樓梯間排隊超過 30 分鐘果斷放棄（Day 5 已有可預約的 Vaisselle Parfait SABO）。</span>
+                <span>一般座不可預約（尖峰發券機；每人低消 1 品，可只點聖代；現金／刷卡可）；20:15 剛好避開 20:30 續攤高峰，若久候可改備案パフェテリア ミル。</span>
               </div>
             </li>
           </ol>
@@ -1948,9 +2041,9 @@ button {
           <div class="day-banner">
             <div>
               <p class="day-banner__date">Day 2｜2027/2/10（三）平日</p>
-              <h3 class="day-banner__title">Day Tour 洞爺湖 ＋ 羊蹄山（不含定山溪，單獨移至 Day 5）</h3>
+              <h3 class="day-banner__title">Day Tour「洞爺湖 ＋ 羊蹄山」＋ 札幌螃蟹本家</h3>
             </div>
-            <span class="day-banner__cost">團費約 NT$1,200 - $1,800 ＋ 晚餐地鐵往返 ¥420</span>
+            <span class="day-banner__cost">團費約 NT$1,200 - $1,800 ＋ 早上地鐵 ¥210｜晚上完全免搭車</span>
           </div>
 
           <ol class="timeline">
@@ -1971,7 +2064,7 @@ button {
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>週三平日避開 2/11 假日塞車，且剛好避開とんかつ恭平公休日；提前 15 分找舉牌導遊。</span>
+                <span>2/10 週三平日避開 2/11 國定假日塞車，且剛好避開とんかつ恭平公休日；提前 15 分找舉牌導遊。</span>
               </div>
             </li>
 
@@ -2028,11 +2121,11 @@ button {
                 <span class="cat-badge">景點</span>
                 <span class="transit-tag">專車巴士直達</span>
               </div>
-              <h4 class="event__title">順遊昭和新山（熊牧場 / 有珠山纜車）或登別地獄谷</h4>
-              <p class="event__desc">依所選純洞爺湖與羊蹄山團方案安排下午順遊景點。</p>
+              <h4 class="event__title">順遊昭和新山（熊牧場 / 有珠山纜車）或 Lake Hill Farm</h4>
+              <p class="event__desc">依所選洞爺湖＋羊蹄山一日團方案安排下午順遊景點。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Showa+Shinzan+Hokkaido" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>昭和新山</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Noboribetsu+Jigokudani+Hell+Valley" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>登別地獄谷</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Lake+Hill+Farm+Toyako" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Lake Hill Farm</a>
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
@@ -2045,12 +2138,12 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">17:30 - 18:30</span>
+                <span class="event__time">18:30 - 19:15</span>
                 <span class="cat-badge">交通</span>
-                <span class="transit-tag transit-tag--walk">預留延誤緩衝 15 - 45 分</span>
+                <span class="transit-tag">東豐線 1 站＋24 號出口 10 - 12 分</span>
               </div>
-              <h4 class="event__title">返抵大通或札幌市區 → 回飯店歇腳</h4>
-              <p class="event__desc">冬季山路與雪祭市區常延誤 15 - 45 分鐘；若在大通下車且不想回飯店，直接轉東西線 1 站（10 分）即可直達晚餐。</p>
+              <h4 class="event__title">返抵大通／札幌市區 → 回飯店歇腳</h4>
+              <p class="event__desc">由大通返飯店搭東豐線 1 站經 24 號出口約 10 - 12 分；表定 18:30 返抵，預留 30 分冬季雪地塞車緩衝。</p>
             </li>
 
             <li class="event" data-cat="dining">
@@ -2061,17 +2154,16 @@ button {
                 <span class="event__time">19:30 - 21:30</span>
                 <span class="cat-badge">用餐</span>
                 <span class="must-badge">必去</span>
-                <span class="transit-tag">東豐線轉東西線西11丁目 25 - 30 分</span>
-                <span class="transit-tag transit-tag--walk">計程車 8 - 10 分</span>
+                <span class="transit-tag transit-tag--walk">飯店同街區步行僅 2 分鐘</span>
               </div>
-              <h4 class="event__title">晚餐：焼肉矢澤 札幌（南1西10 2F，L.O. 22:00）</h4>
-              <p class="event__desc">19:00 飯店出發，搭東豐線至大通轉東西線至西11丁目 3 號出口雪地步行 4 分鐘。</p>
+              <h4 class="event__title">晚餐：札幌螃蟹本家 札幌站前本店（北3西2丁目1-18）</h4>
+              <p class="event__desc">就在 Hotel Forza Sapporo 同街區，步行僅 2 分鐘！營業至 22:00（L.O. 21:30，限時 120 分），訂 19:30 可吃滿完整 2 小時又不怕大巴延誤，吃完走 2 分直接回房躺平。</p>
               <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E7%9F%A2%E6%BE%A4+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>焼肉矢澤 札幌</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6+%E6%9C%AD%E5%B9%8C%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>札幌螃蟹本家 札幌站前本店</a>
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>務必用 TableCheck 預約 19:30 或 20:00（預留大巴誤點緩衝；店家明文拒絕 AutoReserve）。</span>
+                <span>務必透過官網英文表單（kani-honke.co.jp，免日本手機）／Klook／Hot Pepper 提前預約；官網為請求制，必須回覆官方確認信才算成立（3 天內更改須致電 +81-11-222-0018）；刷卡／現金／IC 皆可。</span>
               </div>
             </li>
           </ol>
@@ -2083,7 +2175,7 @@ button {
           <div class="day-banner">
             <div>
               <p class="day-banner__date">Day 3｜2027/2/11（四）國定假日・雪祭最終日</p>
-              <h3 class="day-banner__title">北海道神宮 ＋ 炸豬排 ＋ 狸小路 ＋ 六花亭 ＋ 冰雪之門螃蟹</h3>
+              <h3 class="day-banner__title">北海道神宮 ＋ とんかつ恭平 ＋ 狸小路 ＋ 德壽燒肉</h3>
             </div>
             <span class="day-banner__cost">預估交通費：地鐵約 ¥630 - ¥840</span>
           </div>
@@ -2094,13 +2186,13 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">09:15 - 10:40</span>
+                <span class="event__time">09:15 - 10:35</span>
                 <span class="cat-badge">景點</span>
                 <span class="must-badge">必去</span>
                 <span class="transit-tag">08:30 出發・東西線圓山公園站 40 - 45 分</span>
               </div>
               <h4 class="event__title">北海道神宮 ＋ 神宮茶屋 ＋ 六花亭神宮茶屋店</h4>
-              <p class="event__desc">東豐線 24 號出口至大通轉東西線至圓山公園站 3 號出口，穿越積雪公園抵達神宮；假日早到避開 11:00 後大排隊。</p>
+              <p class="event__desc">08:30 飯店出發，東豐線 24 號出口至大通轉東西線至圓山公園站 3 號出口，穿越積雪公園抵達神宮；假日早到避開 11:00 後大排隊。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hokkaido+Jingu+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>北海道神宮</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%AE%AE%E8%8C%B6%E5%B1%8B+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>神宮茶屋</a>
@@ -2108,7 +2200,7 @@ button {
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>必吃神宮茶屋熱烤「福餅」與六花亭免費熱茶配現烤「判官餅」（備現金、勿邊走邊吃）。</span>
+                <span>必吃神宮茶屋熱烤「福餅」＋六花亭免費熱茶＆現烤「判官餅」（備現金、不邊走邊吃）；最晚 10:35 離場確保午餐不遲到。</span>
               </div>
             </li>
 
@@ -2120,16 +2212,16 @@ button {
                 <span class="event__time">11:30 - 13:00</span>
                 <span class="cat-badge">用餐</span>
                 <span class="must-badge">必去</span>
-                <span class="transit-tag">10:40 離開神宮・東西線大通＋拱廊 40 - 45 分</span>
+                <span class="transit-tag">10:35 離開神宮・東西線大通＋拱廊 40 - 45 分</span>
               </div>
               <h4 class="event__title">午餐：とんかつ恭平（狸小路 7 丁目，南2西7 2F）</h4>
-              <p class="event__desc">由大通站走地下街接狸小路拱廊西行至 7 丁目免吹雪；4.7 分炸豬排黑馬週四假日正常營業（午間 11:30 - 14:30）。</p>
+              <p class="event__desc">10:35 離開神宮雪地走回圓山公園站（15 - 18 分）→ 東西線至大通站走地下街接狸小路拱廊西行至 7 丁目免吹雪；4.7 分炸豬排黑馬（午間 11:30 - 14:30，週四假日正常營業）。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E6%81%AD%E5%B9%B3+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>とんかつ恭平</a>
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>務必透過 TableCheck 事前預約（遲到逾 15 分視同取消）；若沒訂位須於 11:05 到場排第一輪。</span>
+                <span>務必透過官方 TableCheck 事前預約（支援 +886 手機與信用卡預授權，遲到逾 15 分自動取消）；現金／刷卡／QR 可，不收交通 IC 卡。</span>
               </div>
             </li>
 
@@ -2144,7 +2236,7 @@ button {
                 <span class="transit-tag transit-tag--walk">7 丁目往東逛至 1 - 3 丁目</span>
               </div>
               <h4 class="event__title">狸小路商店街悠閒逛街買藥妝</h4>
-              <p class="event__desc">沿有頂棚拱廊免吹雪一路採買藥妝與日用品。</p>
+              <p class="event__desc">從 7 丁目沿有頂棚拱廊一路往東逛至 1 - 3 丁目，免吹雪輕鬆採買藥妝與日用品。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Tanukikoji+Shopping+Street+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>狸小路商店街</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=moyuk+SAPPORO" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>moyuk SAPPORO</a>
@@ -2162,14 +2254,17 @@ button {
               <div class="event__top">
                 <span class="event__time">14:45 - 16:15</span>
                 <span class="cat-badge">用餐</span>
-                <span class="transit-tag">南北線至さっぽろ 15 - 18 分</span>
+                <span class="transit-tag">南北線至さっぽろ 3 號出口 15 - 18 分</span>
               </div>
-              <h4 class="event__title">下午茶與伴手禮二選一：六花亭札幌本店（推）或北菓樓札幌本館</h4>
-              <p class="event__desc">方案 A（推）：六花亭札幌本店（2F 喫茶室 L.O. 16:00），吃本店限定現做蘭姆葡萄夾心餅與草莓千層，1F 買完伴手禮可走 12 - 15 分回飯店放戰利品。方案 B：北菓樓札幌本館（2F L.O. 15:30）或 Enikaitamochi。</p>
+              <h4 class="event__title">彈性下午茶：六花亭 札幌本店（北4西6，2F L.O. 16:00）或 北菓樓 札幌本館</h4>
+              <p class="event__desc">狸小路搭南北線至さっぽろ站 3 號出口走 4 - 6 分（總計 15 - 18 分），買完伴手禮可先走 12 - 15 分回飯店放戰利品。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Rokkatei+Sapporo+Honten" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>六花亭 札幌本店</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kitakaro+Sapporo+Honkan" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>北菓樓 札幌本館</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Enikaitamochi+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Enikaitamochi</a>
+              </div>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>2/11 國定假日 2F 喫茶室（1F 往 2F 樓梯口抽整理券）可能 15:00 即停發整理券；若無券可直接於 1F 立食區買限定酥脆派／雪こんチーズ。</span>
               </div>
             </li>
 
@@ -2180,10 +2275,10 @@ button {
               <div class="event__top">
                 <span class="event__time">16:45 - 18:10</span>
                 <span class="cat-badge">景點</span>
-                <span class="transit-tag">地下街 / 東豐線 1 站 12 - 15 分</span>
+                <span class="transit-tag">チ・カ・ホ / 東豐線 1 站 12 - 15 分</span>
               </div>
               <h4 class="event__title">補拍大通公園札幌雪祭最後一夜點燈</h4>
-              <p class="event__desc">2/11 實際日落為 17:18，隔天 2/12 一早雪像即拆除，把握最後一夜補拍點燈。</p>
+              <p class="event__desc">2/11 實際日落 17:18，2/12 一早雪像即拆除，今天是最後機會！</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>大通公園</a>
               </div>
@@ -2197,17 +2292,17 @@ button {
                 <span class="event__time">18:30 - 20:30</span>
                 <span class="cat-badge">用餐</span>
                 <span class="must-badge">必去</span>
-                <span class="transit-tag">東豐線豐水薄野 4 號出口 10 - 12 分</span>
+                <span class="transit-tag transit-tag--walk">POLE TOWN 地下街步行 8 - 10 分免吹雪</span>
+                <span class="transit-tag">南北線回飯店 15 分</span>
               </div>
-              <h4 class="event__title">晚餐（螃蟹大餐）：氷雪の門（冰雪之門）</h4>
-              <p class="event__desc">1964 年創業老字號帝王蟹名店（南5西2丁目8-10），帝王蟹涮涮鍋、天婦羅與雜炊口碑極強且有包廂；飯後搭東豐線 2 站回飯店（12 - 15 分）。</p>
+              <h4 class="event__title">晚餐：TOKUJU Shinra-tei（德壽 しんら亭，南3西5 三条美松大樓 2F）</h4>
+              <p class="event__desc">從大通公園沿 POLE TOWN 地下街往南至狸小路／薄野出口免吹雪抵達；主打自家牧場白老牛、包廂隱密（包廂恐加 10%）；飯後搭南北線「薄野→さっぽろ」回飯店（約 15 分）。</p>
               <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%B0%B7%E9%9B%AA%E3%81%AE%E9%96%80+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>氷雪の門（冰雪之門）</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E3%81%8B%E3%81%AB%E6%9C%AC%E5%AE%B6+%E6%9C%AD%E5%B9%8C%E9%A7%85%E5%89%8D%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>備案：札幌螃蟹本家</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=TOKUJU+Shinra-tei+%E5%BE%B3%E5%AF%BF+%E3%81%97%E3%82%93%E3%82%89%E4%BA%AD+%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>TOKUJU Shinra-tei（德壽 しんら亭）</a>
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>務必提前 3 至 4 週上官網預約（不收當日網約）；超省力備案為飯店同街區走路 2 分鐘的「札幌螃蟹本家 札幌站前本店」。</span>
+                <span>務必透過官網 Toreta 預約（tokuju.com，免日本手機，勿用 AutoReserve，電話 +81-11-221-1910）；無聯絡遲到 10 分即取消、前日取消收 50%／當日 100%；現金／刷卡／QR 可，不收交通 IC 卡。</span>
               </div>
             </li>
           </ol>
@@ -2219,9 +2314,9 @@ button {
           <div class="day-banner">
             <div>
               <p class="day-banner__date">Day 4｜2027/2/12（五）平日</p>
-              <h3 class="day-banner__title">小樽一日精華（三角市場 ＋ 堺町通 ＋ 小樽運河與遊覽船＆雪燈之路）</h3>
+              <h3 class="day-banner__title">小樽一日精華（三角市場 ＋ 堺町通 ＋ 運河遊覽船 ＋ 藪半晚餐）</h3>
             </div>
-            <span class="day-banner__cost">JR 往返 ¥1,600 ＋ 小樽計程車約 ¥800／車 ＋ 地鐵 ¥210</span>
+            <span class="day-banner__cost">JR 往返 ¥1,600 ＋ 小樽短程計程車約 ¥800／車</span>
           </div>
 
           <ol class="timeline">
@@ -2230,18 +2325,18 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">08:05 - 09:07</span>
+                <span class="event__time">08:05 - 09:11</span>
                 <span class="cat-badge">交通</span>
-                <span class="transit-tag">08:30 快速エアポート 27 號（37 分）</span>
+                <span class="transit-tag">08:25 左右 JR 普通車（約 46 分）</span>
               </div>
-              <h4 class="event__title">搭 08:30 JR 快速 Airport 直達小樽</h4>
-              <p class="event__desc">08:05 飯店步行至 JR 札幌站，搭 08:30 快速車於 09:07 準時抵小樽站，搶在旅遊團之前進三角市場。</p>
+              <h4 class="event__title">搭 08:25 左右 JR 普通車往小樽（或 09:10 快速エアポート 27 號）</h4>
+              <p class="event__desc">08:05 飯店步行至 JR 札幌站，搭約 08:25 普通車（小樽行）於 09:11 抵小樽站；若搭 09:10 快速エアポート 27 號則 09:45 到。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=JR+Otaru+Station" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>JR 小樽站</a>
               </div>
-              <div class="event__alert">
-                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>平日 8 點時段沒有 08:45 快速車，務必對準 08:30 班次。</span>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>原寫 08:30 為新千歲發車時間（札幌實為 09:10 發）；想 09:15 搶進三角市場，搭 08:25 普通車最穩！</span>
               </div>
             </li>
 
@@ -2250,7 +2345,7 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0M9 4v4M15 4v4M8 20h8"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">09:10 - 10:45</span>
+                <span class="event__time">09:15 - 10:45</span>
                 <span class="cat-badge">用餐</span>
                 <span class="must-badge">必去</span>
                 <span class="transit-tag transit-tag--walk">JR 小樽站左轉步行 2 分</span>
@@ -2263,7 +2358,7 @@ button {
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>抵達先衝滝波食堂抽整理券（掃 QR Code 看叫號，只收現金）；買活蟹務必問清整隻總價還是每 100g、是否含料理費；勿拖大行李進場。</span>
+                <span>抵達先衝滝波食堂 EPARK 觸控機抽號（掃 QR 看進度、前 5 號須回現場，只收現金！）；若排逾 1 小時可分流至同走廊「味処たけだ／さんかく亭」。</span>
               </div>
             </li>
 
@@ -2278,7 +2373,7 @@ button {
                 <span class="transit-tag">站前計程車 5 - 7 分（約 ¥700 - ¥900）</span>
               </div>
               <h4 class="event__title">堺町通由南向北精華慢逛（零回頭路）</h4>
-              <p class="event__desc">直接搭計程車到北一硝子三號館省去 25 - 30 分雪地步行，依序往北逛北菓樓小樽本館、Chiikawa 小樽店與ナナイロスノー。</p>
+              <p class="event__desc">強烈建議小樽站前搭計程車直達北一硝子三號館，省去 25 - 30 分雪地步行且完全不走回頭路，依序往北逛北菓樓小樽本館、Chiikawa 小樽店與ナナイロスノー。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kitaichi+Glass+No.3+Hall+Otaru" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>北一硝子三號館</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kitakaro+Otaru+Honkan" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>北菓樓小樽本館</a>
@@ -2288,7 +2383,7 @@ button {
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>13:30 - 14:30 務必穿插熱鹹食（かま栄現炸魚板或北一硝子煤油燈大廳）防吹海風失溫；Chiikawa 旺季可能發 LINE 整理券，北一硝子內後背包改前背。</span>
+                <span>下午可在北一硝子煤油燈大廳喝熱茶或吃かま栄熱魚板墊胃；Chiikawa 小樽店（09:30 - 17:30）旺季可能發 LINE 整理券，出發前查官方公告；北一硝子內後背包改前背。</span>
               </div>
             </li>
 
@@ -2299,10 +2394,10 @@ button {
               <div class="event__top">
                 <span class="event__time">15:45 - 16:15</span>
                 <span class="cat-badge">用餐</span>
-                <span class="transit-tag transit-tag--walk">雪地步行 13 - 15 分</span>
+                <span class="transit-tag transit-tag--walk">ナナイロスノー步行 13 - 15 分</span>
               </div>
-              <h4 class="event__title">山中牧場 小樽店（色内1-6-18）</h4>
-              <p class="event__desc">室內有暖氣可坐著吃 100% 生乳霜淇淋，若體感太冷可視情況跳過。</p>
+              <h4 class="event__title">（選配）山中牧場 小樽店（色内1-6-18）</h4>
+              <p class="event__desc">室內有暖氣可坐著吃 100% 生乳霜淇淋，若太冷可直接跳過去運河。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yamanaka+Dairy+Farm+Otaru" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>山中牧場小樽店</a>
               </div>
@@ -2317,42 +2412,21 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">16:30 - 18:30</span>
+                <span class="event__time">16:30 - 17:45</span>
                 <span class="cat-badge">景點</span>
                 <span class="must-badge">必去</span>
                 <span class="transit-tag transit-tag--walk">步行 5 - 8 分至中央橋碼頭</span>
-                <span class="transit-tag">小樽運河遊覽船</span>
+                <span class="transit-tag">17:00 夜間船班</span>
               </div>
-              <h4 class="event__title">小樽運河 ＋ 17:00 雪燈之路點燈 ＋ 夜間遊覽船</h4>
-              <p class="event__desc">16:40 - 17:15 藍調時刻最美，欣賞運河浮球雪燈並搭船夜遊小樽運河。</p>
+              <h4 class="event__title">小樽運河 ＋ 17:00 雪燈之路點燈 ＋ 小樽運河遊覽船（17:00 班次）</h4>
+              <p class="event__desc">16:40 - 17:15 藍調時刻最美，欣賞運河浮球雪燈並搭 17:00 夜間船班（航程約 40 分，17:40 上岸）。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Otaru+Canal" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>小樽運河</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Otaru+Canal+Cruise" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>小樽運河遊覽船</a>
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>務必提前官網搶 17:00 - 17:30 船班並提前 15 - 30 分報到（若沒搶到則 09:10 抵小樽先衝窗口買當日券）；手機貼暖暖包防低溫關機。</span>
-              </div>
-            </li>
-
-            <li class="event" data-cat="transit">
-              <span class="event__node" aria-hidden="true">
-                <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>
-              </span>
-              <div class="event__top">
-                <span class="event__time">18:35 - 19:40</span>
-                <span class="cat-badge">交通</span>
-                <span class="transit-tag transit-tag--walk">緩上坡雪地走 15 - 18 分</span>
-                <span class="transit-tag">19:00 或 19:27 JR 快速</span>
-              </div>
-              <h4 class="event__title">搭 19:00 JR 快速返回札幌（備選 19:27 快速）</h4>
-              <p class="event__desc">18:35 離開運河，沿緩上坡走約 850 公尺回 JR 小樽站搭直達快速車（建議加購 u-Seat 指定席）。</p>
-              <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=JR+Sapporo+Station" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>JR 札幌站</a>
-              </div>
-              <div class="event__alert event__alert--warn">
-                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>小心別搭錯 19:07 ほしみ止步普通車，務必對準 19:00 或 19:27 直達札幌快速車。</span>
+                <span>務必提前官網搶 17:00 夜間船班（需提前 15 - 30 分報到）；手機貼暖暖包防低溫關機，17:40 上岸即刻前往藪半最穩。</span>
               </div>
             </li>
 
@@ -2361,18 +2435,40 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0M9 4v4M15 4v4M8 20h8"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">20:00 - 21:30</span>
+                <span class="event__time">18:00 - 19:10</span>
                 <span class="cat-badge">用餐</span>
-                <span class="transit-tag">東豐線大通＋地下街直結 12 - 15 分</span>
+                <span class="must-badge">必去</span>
+                <span class="transit-tag transit-tag--walk">17:45 離運河雪地步行 12 - 15 分</span>
               </div>
-              <h4 class="event__title">晚餐：Jacksonville moyuk（moyuk SAPPORO B2F，至 22:00）</h4>
-              <p class="event__desc">地下街直結免吹雪，也可選擇在小樽吃完熱拉麵或壽司再搭 19:27 JR 回札幌。</p>
+              <h4 class="event__title">晚餐：Yabuhan Soba（藪半，百年手打蕎麥麵）</h4>
+              <p class="event__desc">17:45 離開運河往小樽站方向步行約 650m（雪地 12 - 15 分），晚間營業 17:00 - 20:00（L.O. 20:00，週五有開）。</p>
               <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Jacksonville+moyuk+SAPPORO" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Jacksonville moyuk</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Yabuhan+Soba+%E8%97%AA%E5%8D%8A+Otaru" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Yabuhan Soba（藪半）</a>
+              </div>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>雪燈之路期間通常暫停晚餐預約僅現場排隊，且麵售完即提早打烊，17:40 下船直衝最穩！現金／刷卡／IC 皆可。</span>
+              </div>
+            </li>
+
+            <li class="event" data-cat="transit">
+              <span class="event__node" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>
+              </span>
+              <div class="event__top">
+                <span class="event__time">19:27 - 20:05</span>
+                <span class="cat-badge">交通</span>
+                <span class="transit-tag transit-tag--walk">藪半雪地走 6 - 8 分至小樽站</span>
+                <span class="transit-tag">19:27 JR 快速直達札幌</span>
+              </div>
+              <h4 class="event__title">搭 19:27 JR 快速返回札幌</h4>
+              <p class="event__desc">19:10 離開藪半雪地步行約 300m 至 JR 小樽站（6 - 8 分），搭當晚末班直達快速車，約 20:05 抵札幌站，走 4 分鐘直接回飯店。</p>
+              <div class="map-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=JR+Sapporo+Station" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>JR 札幌站</a>
               </div>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>烏龍麵一久常在 18:00 - 19:00 麵售完提早打烊，改排 moyuk 美式漢堡最穩。</span>
+                <span>完美避開 19:00 雪燈之路散場爆滿人潮；建議提前加購 u-Seat 指定席。</span>
               </div>
             </li>
           </ol>
@@ -2384,9 +2480,9 @@ button {
           <div class="day-banner">
             <div>
               <p class="day-banner__date">Day 5｜2027/2/13（六）週末</p>
-              <h3 class="day-banner__title">定山溪雪見泛舟 ＋ 溫泉街精華散策 ＋ 札幌最後採買與壓軸夜聖代</h3>
+              <h3 class="day-banner__title">定山溪雪見泛舟 ＋ 溫泉街精華散策 ＋ 麺屋雪風＆SABO 壓軸夜聖代</h3>
             </div>
-            <span class="day-banner__cost">河童 Liner 號往返（網購 ¥1,460 x 2）＋ 晚間地鐵 ¥420</span>
+            <span class="day-banner__cost">河童 Liner 號往返（網購 ¥1,460 x 2）＋ 晚間地鐵 ¥420｜免轉車最輕鬆</span>
           </div>
 
           <ol class="timeline">
@@ -2395,18 +2491,18 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">09:40 - 11:05</span>
+                <span class="event__time">09:10 - 10:30</span>
                 <span class="cat-badge">交通</span>
-                <span class="transit-tag">10:03 河童 Liner 號直達（約 60 分）</span>
+                <span class="transit-tag">09:35 河童 Liner 號便 2（55 - 60 分）</span>
               </div>
-              <h4 class="event__title">搭 10:03 河童 Liner 號（かっぱライナー号）直達定山溪</h4>
-              <p class="event__desc">09:40 飯店步行 4 - 5 分至 JR 札幌站南口 27 號乘車處，搭便 1 直達車於 11:03 抵定山溪。</p>
+              <h4 class="event__title">搭 09:35 河童 Liner 號（便 2）直達定山溪</h4>
+              <p class="event__desc">09:10 飯店步行 4 - 5 分至 JR 札幌站南口 27 號乘車處，搭 09:35 便 2 直達車於 10:30 抵定山溪。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sapporo+Station+Bus+Terminal+South" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>札幌站南口 27 號乘車處</a>
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>全便預約制（乘車前 1 個月至前日 17:00 截止）；若預約 11:30 泛舟擔心塞車，也可改搭 09:00 前的一般定鐵巴士 7H 或 8 號（車程約 75 - 80 分）。</span>
+                <span>2026/10/1 冬季實查：去程早班為 便 1 09:10、便 2 09:35、便 3 10:30（搭便 3 會遲到！）；務必於 2027/1/13 準時上網預購 09:35 便 2。</span>
               </div>
             </li>
 
@@ -2415,19 +2511,19 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">11:15 - 13:15</span>
+                <span class="event__time">11:10 - 13:00</span>
                 <span class="cat-badge">景點</span>
                 <span class="must-badge">必去</span>
-                <span class="transit-tag transit-tag--walk">下車雪地步行 5 - 8 分</span>
+                <span class="transit-tag transit-tag--walk">11:10 報到換裝</span>
               </div>
-              <h4 class="event__title">定山溪雪見泛舟（建議預約 11:30 或 12:00 場次）</h4>
-              <p class="event__desc">於溫泉街集合點「心の里埜のてらす」換裝出發，全程約 90 分至 2 小時，含銀白溪谷漂流與河畔營火烤棉花糖。</p>
+              <h4 class="event__title">定山溪雪見泛舟（11:30 場次）</h4>
+              <p class="event__desc">下車先逛溫泉街／喝熱飲，11:10 至集合點「心の里埜のてらす」報到；全程約 90 分鐘含銀白溪谷漂流與營火烤棉花糖。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E3%81%AE%E9%87%8C%E5%9F%9C%E3%81%AE%E3%81%A6%E3%82%89%E3%81%99+%E5%AE%9A%E5%B1%B1%E6%B8%93" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>心の里埜のてらす（集合點）</a>
               </div>
-              <div class="event__alert">
-                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>需提前 15 至 20 分鐘報到換穿防水防寒裝備。</span>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>冬季僅 09:00 / 11:30 / 14:00 三場（無 12:00 場），需提前 15 - 20 分報到換穿防水防寒裝備。</span>
               </div>
             </li>
 
@@ -2436,22 +2532,21 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">13:20 - 15:15</span>
+                <span class="event__time">13:05 - 15:10</span>
                 <span class="cat-badge">景點</span>
                 <span class="must-badge">必去</span>
                 <span class="transit-tag transit-tag--walk">步行 5 - 10 分圈內免搭車</span>
               </div>
-              <h4 class="event__title">定山溪溫泉街精華散策：J·glacée 蘋果派 → 定山源泉公園 → 二見吊橋</h4>
-              <p class="event__desc">全在泛舟集合點步行 5 - 10 分鐘圈內，可泡免費足湯、煮溫泉蛋、拍二見吊橋雪景，並於溫泉街吃熱拉麵或走 10 分去雨ノ日と雪ノ日吃窯烤披薩與濃湯。</p>
+              <h4 class="event__title">定山溪溫泉街精華散策：J·glacée 蘋果派 → 溫泉街午餐 → 定山源泉公園 → 遠眺二見吊橋雪景</h4>
+              <p class="event__desc">全部位於泛舟集合點步行 5 - 10 分鐘圈內，完全免搭車！泛舟結束先買 J·glacée 現烤蘋果派避免售完，接著溫泉街午餐並到定山源泉公園泡免費足湯、煮溫泉蛋。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=J+glacee+Jozankei" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>J·glacée 蘋果派</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Jozan+Gensen+Park+Jozankei" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>定山源泉公園</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Futami+Suspension+Bridge+Jozankei" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>二見吊橋</a>
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%9B%A8%E3%83%8E%E6%97%A5%E3%81%A8%E9%9B%AA%E3%83%8E%E6%97%A5+%E5%AE%9A%E5%B1%B1%E6%B8%93" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>雨ノ日と雪ノ日</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Futami+Suspension+Bridge+Jozankei" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>二見吊橋（遠眺）</a>
               </div>
-              <div class="event__alert">
-                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>泛舟結束先買 J·glacée 現烤蘋果派避免售完（不定休）；泡免費足湯務必自備小毛巾並穿好脫的襪子。</span>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>二見吊橋冬季因積雪全面封閉禁止上橋，僅能由溫泉街遠眺拍照；泡免費足湯務必自備小毛巾、穿好脫的襪子。</span>
               </div>
             </li>
 
@@ -2462,13 +2557,13 @@ button {
               <div class="event__top">
                 <span class="event__time">15:25 - 16:25</span>
                 <span class="cat-badge">交通</span>
-                <span class="transit-tag">15:25 或 16:10 河童 Liner 號返札幌</span>
+                <span class="transit-tag">15:25（或 16:00 區間）河童 Liner 號返札幌</span>
               </div>
-              <h4 class="event__title">搭河童 Liner 號直達返札幌站</h4>
-              <p class="event__desc">由定山溪溫泉街巴士站直達札幌站（約 60 分鐘，約 16:25 或 17:10 抵達）。</p>
+              <h4 class="event__title">搭 15:25（或 16:00 區間）河童 Liner 號直達返札幌站</h4>
+              <p class="event__desc">由定山溪溫泉街巴士站上車直達札幌站（車程約 60 分，約 16:25 抵札幌站）。</p>
               <div class="event__alert">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-                <span>預約時請確認對應的溫泉街上車站名（如「定山溪湯の町」或「定山溪神社前」）。</span>
+                <span>預約時依定鐵巴士 2026/10/1 冬期時刻表確認對應溫泉街站點與分鐘數。</span>
               </div>
             </li>
 
@@ -2477,14 +2572,14 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">16:30 - 18:00</span>
+                <span class="event__time">16:30 - 17:25</span>
                 <span class="cat-badge">購物</span>
                 <span class="transit-tag transit-tag--walk">札幌站直結・走 4 分回飯店</span>
               </div>
-              <h4 class="event__title">札幌站商圈（Stellar Place / 大丸百貨）最後補貨採買</h4>
-              <p class="event__desc">雪祭已結束、退稅人潮大幅減少，買完直接走 4 分鐘回飯店放行李最輕鬆。</p>
+              <h4 class="event__title">札幌站商圈（STELLAR PLACE / 大丸百貨）最後補貨採買</h4>
+              <p class="event__desc">雪祭已結束、退稅人潮大幅減少，逛起來最舒服，買完走 4 分鐘回飯店放行李！</p>
               <div class="map-links">
-                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sapporo+Stellar+Place" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Stellar Place</a>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sapporo+Stellar+Place" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>STELLAR PLACE</a>
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Daimaru+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>大丸札幌店</a>
               </div>
             </li>
@@ -2494,12 +2589,36 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0M9 4v4M15 4v4M8 20h8"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">18:15 - 19:45</span>
+                <span class="event__time">17:45 - 19:00</span>
                 <span class="cat-badge">用餐</span>
-                <span class="transit-tag">東豐線豐水薄野 12 - 15 分</span>
+                <span class="must-badge">必去</span>
+                <span class="transit-tag">17:25 出發・南北線薄野＋步行 15 - 18 分</span>
               </div>
-              <h4 class="event__title">壓軸正餐（札幌站商圈或薄野圈）</h4>
-              <p class="event__desc">彈性補吃 Suage+、烏龍麵一久、居酒屋或湯咖哩，輕鬆享用最後一晚正餐。</p>
+              <h4 class="event__title">晚餐：麺屋 雪風 すすきの本店（南7西4，LC拾壱番館 1F）</h4>
+              <p class="event__desc">17:25 飯店出發，搭南北線「さっぽろ→薄野」2 站＋沿站前通雪地步行 5 - 6 分（總計 15 - 18 分，比東豐線少吹雪）；晚場 18:00 開門。</p>
+              <div class="map-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B+%E9%9B%AA%E9%A2%A8+%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>麺屋 雪風 すすきの本店</a>
+              </div>
+              <div class="event__alert event__alert--warn">
+                <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
+                <span>無抽號機！17:45 到門口搶 18:00 第一輪免在零下吹冷風；入座口頭點餐餐後結帳，強烈建議帶現金！</span>
+              </div>
+            </li>
+
+            <li class="event" data-cat="shop">
+              <span class="event__node" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              </span>
+              <div class="event__top">
+                <span class="event__time">19:00 - 19:40</span>
+                <span class="cat-badge">購物</span>
+                <span class="transit-tag transit-tag--walk">步行 2 - 4 分</span>
+              </div>
+              <h4 class="event__title">飯後消化吹暖氣：COCONO SUSUKINO（南4西4）或薄野逛街</h4>
+              <p class="event__desc">若 SABO 訂 19:45 則直接前往；若訂 20:15 則先進室內商場消化暖身，避免吃完雪風到夜聖代之間在零下街頭乾等。</p>
+              <div class="map-links">
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=COCONO+SUSUKINO+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>COCONO SUSUKINO</a>
+              </div>
             </li>
 
             <li class="event" data-cat="dining">
@@ -2507,19 +2626,19 @@ button {
                 <svg class="ico" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 0 14 0M9 4v4M15 4v4M8 20h8"/></svg>
               </span>
               <div class="event__top">
-                <span class="event__time">20:15 - 21:30</span>
+                <span class="event__time">19:45 - 21:00（或 20:15）</span>
                 <span class="cat-badge">用餐</span>
                 <span class="must-badge">必去</span>
-                <span class="transit-tag transit-tag--walk">薄野圈步行 3 - 5 分</span>
+                <span class="transit-tag transit-tag--walk">從麺屋雪風步行僅 2 分鐘</span>
               </div>
               <h4 class="event__title">壓軸夜聖代：Vaisselle Parfait SABO（南6西4 1F）</h4>
-              <p class="event__desc">優雅大人系夜聖代收尾，飯後搭地鐵回飯店抓 15 - 20 分鐘。</p>
+              <p class="event__desc">從麺屋雪風步行僅 2 分鐘，優雅大人系夜聖代收尾；飯後搭地鐵回飯店抓 15 - 20 分鐘。</p>
               <div class="map-links">
                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Vaisselle+Parfait+SABO+Sapporo" target="_blank" rel="noopener noreferrer"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Vaisselle Parfait SABO</a>
               </div>
               <div class="event__alert event__alert--warn">
                 <svg class="ico ico--sm event__alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zM12 10v4M12 17h.01"/></svg>
-                <span>務必透過官方 IG（@sabo.sapporo）線上預約 20:15 - 20:30；低消每人 1 甜點加 1 飲品，另加 10% 服務費。</span>
+                <span>無 TableCheck！須透過 IG @sabo.sapporo DM 或電話（011-206-0854，可請飯店／白金秘書代打）預約 19:45 或 20:15；強制低消 1 飲＋1 甜點＋10% 服務費。</span>
               </div>
             </li>
           </ol>
@@ -2628,12 +2747,12 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
-                    <span class="open-badge open-badge--now">現在即可訂（12/8 起）</span>
+                    <span class="open-badge open-badge--now">現在即可訂（12/10 起）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
                     <span class="check-row__title">定山溪雪見泛舟</span>
-                    <span class="check-row__date">2027/2/13 六 11:30 / 12:00</span>
+                    <span class="check-row__date">2027/2/13 六 11:30 場</span>
                   </span>
-                  <span class="check-row__detail">規則：冬季開季即開放｜管道：Friluftsliv 官網 / Klook / Veltra。2 月週六場次搶手，早訂早鎖定 11:30 或 12:00 場。</span>
+                  <span class="check-row__detail">規則：冬季開季即開放｜管道：FRILUFTSLIV 官網 / Klook / VELTRA。冬季僅 09:00 / 11:30 / 14:00 三場（無 12:00 場），週六早訂早鎖位。</span>
                 </span>
               </label>
             </li>
@@ -2646,39 +2765,39 @@ button {
                     <span class="open-badge open-badge--now">現在先查與搶（12 月）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
                     <span class="check-row__title">小樽運河夜間遊覽船</span>
-                    <span class="check-row__date">2027/2/12 五 17:00 - 17:30</span>
+                    <span class="check-row__date">2027/2/12 五 17:00</span>
                   </span>
-                  <span class="check-row__detail">規則：官網無固定月數限制，開季即售｜管道：小樽運河クルーズ官網。現在先看 2 月行事曆是否已開，需提前 15 - 30 分報到。</span>
+                  <span class="check-row__detail">規則：官網無固定月數限制，開季即售｜管道：小樽運河クルーズ官網。雪燈之路最搶手，搶 17:00 班次（需提前 15 - 30 分報到）。</span>
                 </span>
               </label>
             </li>
 
             <li>
-              <label class="check-row" data-book-id="v2-hyosetsu">
+              <label class="check-row" data-book-id="v2-kani-honke">
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
-                    <span class="open-badge open-badge--now">現在即可訂（12 月）</span>
+                    <span class="open-badge open-badge--now">今日即開搶！（12/10，2 個月前）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
-                    <span class="check-row__title">氷雪の門（冰雪之門）</span>
+                    <span class="check-row__title">札幌螃蟹本家 札幌站前本店</span>
+                    <span class="check-row__date">2027/2/10 三 19:30</span>
+                  </span>
+                  <span class="check-row__detail">管道：官網英文表單 kani-honke.co.jp（免日本手機）。請求制！必須回覆官方確認信才算成立；3 天內更改只能致電 +81-11-222-0018。</span>
+                </span>
+              </label>
+            </li>
+
+            <li>
+              <label class="check-row" data-book-id="v2-tokuju">
+                <input class="check-row__box" type="checkbox">
+                <span class="check-row__body">
+                  <span class="check-row__top">
+                    <span class="open-badge open-badge--now">12/10 先查（未開則 2027/1/11）</span>
+                    <span class="prio-pill prio-pill--p0">P0</span>
+                    <span class="check-row__title">TOKUJU Shinra-tei（德壽 しんら亭）</span>
                     <span class="check-row__date">2027/2/11 四 18:30</span>
                   </span>
-                  <span class="check-row__detail">規則：無固定月數限制｜管道：氷雪の門官網或電話。2/11 假日與雪祭最終日包廂極易提早 1 個月以上額滿（不收當日網約）；備案訂飯店旁札幌螃蟹本家。</span>
-                </span>
-              </label>
-            </li>
-
-            <li>
-              <label class="check-row" data-book-id="v2-yazawa">
-                <input class="check-row__box" type="checkbox">
-                <span class="check-row__body">
-                  <span class="check-row__top">
-                    <span class="open-badge open-badge--soon">12/12 先查（未開則 1/10）</span>
-                    <span class="prio-pill prio-pill--p0">P0</span>
-                    <span class="check-row__title">焼肉矢澤 札幌</span>
-                    <span class="check-row__date">2027/2/10 三 19:30 / 20:00</span>
-                  </span>
-                  <span class="check-row__detail">規則：依店家設定（多為 60 天或 30 天前）｜管道：TableCheck。明文拒絕 AutoReserve；訂 19:30 後防大巴雪地誤點。</span>
+                  <span class="check-row__detail">管道：官網 Toreta tokuju.com（免日本手機，勿用 AutoReserve）。無聯絡遲到 10 分即取消；前日取消收 50%／當日 100%；包廂恐加 10%。</span>
                 </span>
               </label>
             </li>
@@ -2688,12 +2807,12 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
-                    <span class="open-badge open-badge--soon">12/13 先查（未開則 1/11）</span>
+                    <span class="open-badge open-badge--soon">12/11 先查（未開則 2027/1/11）</span>
                     <span class="prio-pill prio-pill--p1">P1</span>
                     <span class="check-row__title">とんかつ恭平</span>
                     <span class="check-row__date">2027/2/11 四 11:30</span>
                   </span>
-                  <span class="check-row__detail">規則：依店家設定（多為 60 天或 30 天前）｜管道：TableCheck。遲到逾 15 分視同取消；沒訂位須 11:05 排第一輪。</span>
+                  <span class="check-row__detail">管道：官方 TableCheck（免日本手機，支援 +886）。遲到逾 15 分取消；可能須綁信用卡預授權；不收交通 IC 卡。</span>
                 </span>
               </label>
             </li>
@@ -2703,12 +2822,12 @@ button {
                 <input class="check-row__box" type="checkbox">
                 <span class="check-row__body">
                   <span class="check-row__top">
-                    <span class="open-badge">2027/1/9 起（台灣 09:00）</span>
+                    <span class="open-badge">2027/1/9 起（台灣時間 09:00）</span>
                     <span class="prio-pill prio-pill--p2">P2</span>
                     <span class="check-row__title">JR 快速 Airport u-Seat 指定席</span>
-                    <span class="check-row__date">2/9、2/12、2/14</span>
+                    <span class="check-row__date">2/9、2/12 19:27、2/14</span>
                   </span>
-                  <span class="check-row__detail">規則：乘車日 1 個月前日本 10:00｜管道：えきねっと / JR 窗口。2/9 票於 1/9、2/12 票於 1/12、2/14 票於 1/14 開賣（えきねっと可再提前 1 週事前受付）。</span>
+                  <span class="check-row__detail">規則：乘車日 1 個月前日本 10:00｜管道：えきねっと / JR 窗口。2/9 票於 1/9、2/12 票於 1/12、2/14 票於 1/14 開賣。</span>
                 </span>
               </label>
             </li>
@@ -2721,9 +2840,9 @@ button {
                     <span class="open-badge open-badge--soon">2027/1/13（準時設鬧鐘）</span>
                     <span class="prio-pill prio-pill--p0">P0</span>
                     <span class="check-row__title">河童 Liner 號往返巴士</span>
-                    <span class="check-row__date">2027/2/13 去 10:03 / 回 15:25 或 16:10</span>
+                    <span class="check-row__date">2/13 去 09:35 便 2／回 15:25 左右</span>
                   </span>
-                  <span class="check-row__detail">規則：乘車日 1 個月前開放（至前日 17:00 止）｜管道：定鐵巴士官網。全便預約制，網路預購單程 ¥1,460（省 ¥240）。</span>
+                  <span class="check-row__detail">規則：乘車日 1 個月前開放（至前日 17:00 止）｜管道：定鐵巴士官網。全便預約制，網購單程 ¥1,460（省 ¥240）；務必選 09:35 便 2 接 11:30 泛舟。</span>
                 </span>
               </label>
             </li>
@@ -2736,9 +2855,9 @@ button {
                     <span class="open-badge">2027/1/13（約 1 個月前）</span>
                     <span class="prio-pill prio-pill--p1">P1</span>
                     <span class="check-row__title">Vaisselle Parfait SABO</span>
-                    <span class="check-row__date">2027/2/13 六 20:15 - 20:30</span>
+                    <span class="check-row__date">2027/2/13 六 19:45 或 20:15</span>
                   </span>
-                  <span class="check-row__detail">規則：依官方行事曆開放｜管道：官方 IG @sabo.sapporo 連結。低消 1 甜點加 1 飲品加 10% 服務費，座位極少必訂。</span>
+                  <span class="check-row__detail">無 TableCheck｜管道：IG @sabo.sapporo DM 或電話 011-206-0854（可請飯店／白金秘書代打）。強制低消 1 飲品＋1 甜點＋10% 服務費；週六情人節前夕極易滿。</span>
                 </span>
               </label>
             </li>
@@ -2766,8 +2885,8 @@ button {
     <section class="section" id="reminders">
       <div class="container">
         <div class="section__head">
-          <h2 class="section__title">v2 重點避雷與交叉審核摘要</h2>
-          <p class="section__sub">整理自交通時間檢查、公休審計與冬季防滑保暖核實的 4 大必看細節。</p>
+          <h2 class="section__title">v2 重點避雷與 11 間餐廳實戰手冊</h2>
+          <p class="section__sub">整合交通班次、三大必備現金日、4 間預約制規則與 7 間現場排隊攻略。</p>
         </div>
 
         <div class="tips-grid">
@@ -2776,32 +2895,95 @@ button {
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 21l2-4M16 21l-2-4"/></svg>
               精準班次與最省時動線
             </h3>
-            <p class="tip-card__body">飯店優先走東豐線 24 號出口電梯；Day 4 小樽去程搭 08:30 快速、回程對準 19:00 或 19:27（避開 19:07 ほしみ止步車），三角市場到堺町通直接搭計程車零回頭路。</p>
+            <p class="tip-card__body">飯店優先走東豐線 24 號出口電梯；Day 4 小樽去程搭 08:25 普通車（09:11 抵，原 08:30 為新千歲發車）、回程搭 19:27 JR 快速避開散場人潮；Day 5 搭 09:35 河童 Liner 號便 2 穩接 11:30 泛舟。</p>
+          </article>
+
+          <article class="tip-card">
+            <h3 class="tip-card__head">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+              外國旅客三大必備現金日
+            </h3>
+            <p class="tip-card__body">Day 1（Suage+ 本店不收信用卡，只收現金／PayPay）、Day 4（小樽三角市場與滝波食堂只收現金）、Day 5（麺屋 雪風本店強烈建議帶現金）；另有神宮茶屋與熊牧場飼料，出門前務必確認日圓現鈔充足。</p>
           </article>
 
           <article class="tip-card">
             <h3 class="tip-card__head">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
-              公休與打烊時間全數核實
+              4 間預約制餐廳防雷守則
             </h3>
-            <p class="tip-card__body">6 天入選店家公休全安全：避開烏龍麵一久晚間易售完改排 Jacksonville moyuk，並為北菓樓 2F（L.O. 15:30）、六花亭 2F（L.O. 16:00）與山中牧場（17:00 關）留足餘裕。</p>
-          </article>
-
-          <article class="tip-card">
-            <h3 class="tip-card__head">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/></svg>
-              防滑、防失溫與必備小物
-            </h3>
-            <p class="tip-card__body">京極名水公園結冰階梯必穿防滑雪靴，進狸小路室內前拆冰爪；看雪祭光雕與小樽運河必帶鞋底暖暖包與手機暖暖包；定山溪免費足湯務必自備小毛巾。</p>
+            <p class="tip-card__body">札幌螃蟹本家（+81-11-222-0018）官網請求制須回信確認；TOKUJU 德壽（+81-11-221-1910）走 Toreta 且無聯絡遲到 10 分取消（前日取消 50%／當日 100%）；とんかつ恭平遲到 15 分取消（恭平與德壽皆不收交通 IC 卡）；SABO（+81-11-206-0854）無 TableCheck，先傳 IG DM 或請飯店／白金秘書代打。</p>
           </article>
 
           <article class="tip-card tip-card--well">
             <h3 class="tip-card__head">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-              現金與訂位防雷提醒
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/></svg>
+              冬季封閉、防滑與保暖須知
             </h3>
-            <p class="tip-card__body">滝波食堂只收現金、活蟹先問清計價與料理費；焼肉矢澤拒絕 AutoReserve 必須用 TableCheck；とんかつ恭平遲到逾 15 分取消；氷雪の門不收當日網約。</p>
+            <p class="tip-card__body">定山溪二見吊橋冬季積雪全面封閉禁止上橋（僅能遠眺）；京極名水公園結冰階梯必穿防滑雪靴、進狸小路室內前拆冰爪；看雪祭光雕與小樽運河備妥鞋底與手機暖暖包；泡免費足湯自備小毛巾。</p>
           </article>
+        </div>
+
+        <div class="glass dining-guide">
+          <div class="dining-guide__head">
+            <h3 class="dining-guide__title">7 間現場抽號／排隊餐廳實戰攻略</h3>
+            <span class="dining-guide__sub">抽號方式、付款地雷與避坑神技一覽</span>
+          </div>
+          <div class="dining-table-wrap">
+            <table class="dining-table">
+              <thead>
+                <tr>
+                  <th>店名</th>
+                  <th>抽號／排隊方式</th>
+                  <th>付款地雷</th>
+                  <th>避坑神技</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>根室花丸 miredo 店</td>
+                  <td>門口多語觸控機（10:00 起抽）</td>
+                  <td><span class="pay-ok">現金／刷卡／IC 皆可</span></td>
+                  <td>掃 QR 綁 LINE 叫號，先去大通逛雪像再回頭吃</td>
+                </tr>
+                <tr>
+                  <td>Suage+ 本店</td>
+                  <td>無抽號機，2F 樓梯現場排</td>
+                  <td><span class="pay-warn">不收信用卡（現金／PayPay）</span></td>
+                  <td>樓梯間冷須保暖；排逾 1 小時改去隔壁 Suage2</td>
+                </tr>
+                <tr>
+                  <td>Parfaiteria PaL</td>
+                  <td>一般席不可預約（尖峰發券機）</td>
+                  <td><span class="pay-ok">現金／刷卡可</span></td>
+                  <td>每人低消 1 品（可只點聖代）；搶 20:30 高峰前入場</td>
+                </tr>
+                <tr>
+                  <td>六花亭 2F 喫茶室</td>
+                  <td>1F 往 2F 樓梯口抽整理券</td>
+                  <td><span class="pay-ok">現金／刷卡／IC 皆可</span></td>
+                  <td>16:00 L.O.；2/11 假日恐提早停發，改買 1F 立食區酥脆派</td>
+                </tr>
+                <tr>
+                  <td>小樽三角市場（滝波）</td>
+                  <td>門口 EPARK 觸控機抽券</td>
+                  <td><span class="pay-warn">只收現金！</span></td>
+                  <td>掃 QR 看進度，前 5 號前必回現場；市場多數店皆收現金</td>
+                </tr>
+                <tr>
+                  <td>小樽 藪半（Yabuhan）</td>
+                  <td>雪燈期間通常停收預約，現場排</td>
+                  <td><span class="pay-ok">現金／刷卡／IC 皆可</span></td>
+                  <td>17:00 - 20:00，麵售完提早打烊；17:40 下船直衝最穩</td>
+                </tr>
+                <tr>
+                  <td>麺屋 雪風 本店</td>
+                  <td>無抽號機，店外排隊口頭點餐</td>
+                  <td><span class="pay-warn">強烈建議帶現金</span></td>
+                  <td>17:45 抵門口排 18:00 第一輪，免在零下吹冷風</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -3709,6 +3891,17 @@ button {
                     clearProps: 'transform,opacity'
                   });
                 }
+              });
+            }
+
+            if (document.querySelector('#reminders .dining-guide')) {
+              gsap.from('#reminders .dining-guide', {
+                y: 24,
+                opacity: 0,
+                duration: 0.62,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: { trigger: '#reminders .dining-guide', start: 'top 88%', once: true }
               });
             }
 
