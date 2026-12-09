@@ -118,7 +118,6 @@
 
 html {
   overflow-x: clip;
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + var(--space-3xl));
   background: var(--color-paper);
   color: var(--color-ink);
@@ -201,6 +200,27 @@ button {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
   backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
   border-bottom: var(--rule-hair) solid var(--line-glass);
+  transition: background-color 320ms var(--ease-out), border-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+
+.site-nav.is-scrolled {
+  background: oklch(15.5% 0.015 268 / 0.9);
+  border-bottom-color: oklch(100% 0 0 / 0.13);
+  box-shadow: 0 12px 32px -18px oklch(6% 0.02 268 / 0.85);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-hi) 58%, var(--color-accent-2) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0.92;
 }
 
 .site-nav__inner {
@@ -235,6 +255,7 @@ button {
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -242,11 +263,29 @@ button {
   scrollbar-width: none;
 }
 
+.nav-indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-accent-soft) 82%, transparent);
+  border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent) 42%, transparent);
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.1);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 0;
+  will-change: transform, width, opacity;
+}
+
 .nav-links::-webkit-scrollbar {
   display: none;
 }
 
 .nav-link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -263,6 +302,14 @@ button {
 .nav-link:hover {
   background: var(--line-glass-soft);
   color: var(--color-ink);
+}
+
+.nav-link.is-active {
+  color: var(--color-accent-hi);
+}
+
+.nav-link.is-active:hover {
+  background: transparent;
 }
 
 .nav-link:active {
@@ -339,9 +386,10 @@ button {
 
 .hero__media {
   position: absolute;
-  inset: 0;
+  inset: -12% 0;
   z-index: 0;
   margin: 0;
+  will-change: transform;
 }
 
 .hero__photo {
@@ -370,6 +418,22 @@ button {
   background:
     radial-gradient(ellipse 56% 68% at 22% 48%, color-mix(in oklab, var(--color-fog) 84%, transparent), transparent 80%),
     linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 22%, transparent) 0%, transparent 24%, transparent 66%, var(--color-paper) 100%);
+}
+
+.hero__snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-mote {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(99% 0.008 265 / 0.92) 0%, oklch(94% 0.02 270 / 0.25) 60%, transparent 100%);
+  will-change: transform, opacity;
 }
 
 .hero__grid {
@@ -424,11 +488,38 @@ button {
 }
 
 .countdown-board {
+  position: relative;
+  overflow: hidden;
   padding: var(--space-xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   color: var(--color-ink);
+  --sheen-x: 50%;
+  --sheen-y: 20%;
+  --sheen-opacity: 0;
+  will-change: transform;
+}
+
+.countdown-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--sheen-x) var(--sheen-y),
+    oklch(92% 0.045 274 / 0.16),
+    oklch(86% 0.055 62 / 0.05) 42%,
+    transparent 70%
+  );
+  opacity: var(--sheen-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.countdown-board > * {
+  position: relative;
+  z-index: 1;
 }
 
 .countdown-board__top {
@@ -579,6 +670,16 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  box-shadow: 0 2px 0 oklch(100% 0 0 / 0.5) inset, 0 24px 48px -32px oklch(8% 0.02 268 / 0.55);
+  transition: box-shadow 300ms var(--ease-out);
+}
+
+.flight-card:hover {
+  box-shadow: 0 2px 0 oklch(100% 0 0 / 0.65) inset, 0 32px 60px -28px oklch(6% 0.025 268 / 0.72);
+}
+
+.flight-card__tag .ico {
+  will-change: transform;
 }
 
 .flight-card__top {
@@ -682,6 +783,7 @@ button {
 
 .day-tabs,
 .type-filters {
+  position: relative;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -691,6 +793,45 @@ button {
   -webkit-overflow-scrolling: touch;
   padding-block: var(--space-3xs);
   scrollbar-width: none;
+}
+
+.pill-slider {
+  position: absolute;
+  top: var(--space-3xs);
+  left: 0;
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+
+.pill-slider--day {
+  background: var(--color-accent-soft);
+  border: var(--rule-hair) solid var(--color-accent);
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.14), 0 0 22px -6px color-mix(in oklab, var(--color-accent) 55%, transparent);
+}
+
+.pill-slider--filter {
+  background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-accent);
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.09);
+}
+
+.day-tabs.has-slider .tab-btn,
+.type-filters.has-slider .filter-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.day-tabs.has-slider .tab-btn[aria-selected="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+.type-filters.has-slider .filter-btn[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
 }
 
 .day-tabs::-webkit-scrollbar,
@@ -840,6 +981,22 @@ button {
   background: var(--color-rule);
 }
 
+.timeline__fill {
+  position: absolute;
+  left: 19.5px;
+  top: var(--space-lg);
+  bottom: var(--space-lg);
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent-hi) 65%, var(--color-accent-2) 100%);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--color-accent) 45%, transparent);
+  transform-origin: top center;
+  transform: scaleY(0);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
 .event {
   position: relative;
   padding: var(--space-lg) var(--space-xl);
@@ -851,6 +1008,22 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  transition: border-color 260ms var(--ease-out), background-color 260ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+
+.event:hover {
+  border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-rule));
+  background: color-mix(in oklab, var(--color-paper-2) 86%, var(--color-paper-3));
+  box-shadow: var(--glass-hi), 0 24px 48px -32px oklch(8% 0.02 268 / 0.82);
+}
+
+.event.is-reading .event__node {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 18%, transparent), 0 0 18px -2px color-mix(in oklab, var(--color-accent) 50%, transparent);
+}
+
+.event[data-cat="dining"].is-reading .event__node,
+.event[data-cat="shop"].is-reading .event__node {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent-2) 18%, transparent), 0 0 18px -2px color-mix(in oklab, var(--color-accent-2) 48%, transparent);
 }
 
 .event[hidden] {
@@ -871,6 +1044,8 @@ button {
   align-items: center;
   justify-content: center;
   z-index: 2;
+  transition: box-shadow 320ms var(--ease-out), border-color 260ms var(--ease-out);
+  will-change: transform;
 }
 
 .event[data-cat="dining"] .event__node {
@@ -1068,10 +1243,36 @@ button {
 }
 
 .checklist-panel {
+  position: relative;
   overflow: hidden;
 }
 
+.checklist-progress-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: var(--line-glass-soft);
+  overflow: hidden;
+}
+
+.checklist-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-2) 0%, var(--color-accent) 65%, var(--color-accent-hi) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.checklist-status.is-complete {
+  background: var(--color-accent-soft);
+  border-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
+  color: var(--color-accent-hi);
+}
+
 .check-row {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   gap: var(--space-md);
@@ -1079,6 +1280,15 @@ button {
   border-top: var(--rule-hair) solid var(--line-glass);
   cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.check-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, oklch(92% 0.06 274 / 0.16) 50%, transparent 80%);
+  transform: translate3d(var(--shimmer-x, -120%), 0, 0);
+  pointer-events: none;
 }
 
 .checklist li:first-child .check-row {
@@ -1217,6 +1427,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  transition: border-color 280ms var(--ease-out), box-shadow 300ms var(--ease-out);
+  will-change: transform;
+}
+
+.tip-card:hover {
+  border-color: color-mix(in oklab, var(--color-accent) 42%, var(--color-rule));
+  box-shadow: 0 24px 48px -32px oklch(8% 0.02 268 / 0.8);
 }
 
 .tip-card--well {
@@ -1351,6 +1568,10 @@ button {
     left: 16px;
   }
 
+  .timeline__fill {
+    left: 15.5px;
+  }
+
   .event__node {
     left: calc(-1 * var(--space-2xl) - var(--rule-hair));
     width: 34px;
@@ -1364,15 +1585,24 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .hero__photo {
     animation: none;
     inset: 0;
     width: 100%;
     height: 100%;
   }
+  .hero__media {
+    inset: 0;
+  }
+  .hero__snow,
+  .scroll-progress {
+    display: none;
+  }
+  .site-nav,
+  .flight-card,
+  .event,
+  .event__node,
+  .tip-card,
   .btn,
   .nav-link,
   .tab-btn,
@@ -1405,12 +1635,14 @@ button {
         <span>北海道冬日手帖 v2</span>
       </a>
       <nav class="nav-links" aria-label="頁面快速導覽">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a class="nav-link" href="#flights">航班與住宿</a>
         <a class="nav-link" href="#itinerary">每日行程</a>
         <a class="nav-link" href="#bookings">預約清單</a>
         <a class="nav-link" href="#reminders">重點提醒</a>
       </nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -1424,6 +1656,7 @@ button {
              alt="雲霧微光中的冬日雪山稜線" fetchpriority="high">
       </figure>
       <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__snow" aria-hidden="true"></div>
 
       <div class="container hero__grid">
         <div class="hero__copy">
@@ -2371,6 +2604,9 @@ button {
         </div>
 
         <div class="glass checklist-panel">
+          <div class="checklist-progress-track" aria-hidden="true">
+            <div class="checklist-progress-bar" id="booking-progress-bar"></div>
+          </div>
           <ul class="checklist" id="booking-list">
             <li>
               <label class="check-row" data-book-id="v2-toya-tour">
@@ -2581,36 +2817,97 @@ button {
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script>
     (function () {
+      var hasGsap = typeof window.gsap !== 'undefined';
+      var hasST = hasGsap && typeof window.ScrollTrigger !== 'undefined';
+      if (hasST) {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      var motionState = {
+        enabled: false,
+        canHover: false,
+        syncSliders: function () {},
+        onViewChanged: function () {},
+        onChecklistChanged: function () {},
+        pulseCountdownUnit: function () {}
+      };
+
+      /* 0. Safe Smooth Anchor Scrolling (keeps html scroll-behavior:auto so ScrollTrigger.refresh measures accurately) */
+      var anchorLinks = Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]:not([data-day-target])'));
+      var reduceMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      anchorLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var hash = link.getAttribute('href');
+          if (!hash || hash === '#') return;
+          var target = document.getElementById(hash.slice(1));
+          if (!target) return;
+          e.preventDefault();
+          var behavior = (reduceMotionMQ && reduceMotionMQ.matches) ? 'auto' : 'smooth';
+          if (hash === '#top') {
+            window.scrollTo({ top: 0, behavior: behavior });
+          } else {
+            target.scrollIntoView({ behavior: behavior, block: 'start' });
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', hash);
+          }
+        });
+      });
+
       /* 1. Live Countdown to 2027-02-09 12:00 JST (+09:00) */
       var targetMs = new Date('2027-02-09T12:00:00+09:00').getTime();
       var elDays = document.getElementById('cd-days');
       var elHours = document.getElementById('cd-hours');
       var elMins = document.getElementById('cd-mins');
       var elHead = document.getElementById('countdown-heading');
+      var lastCd = { d: null, h: null, m: null };
 
-      function updateCountdown() {
+      function computeCountdown() {
         var diff = targetMs - Date.now();
         if (diff <= 0) {
-          elHead.textContent = '北海道雪國旅程已展開';
-          elDays.textContent = '0';
-          elHours.textContent = '00';
-          elMins.textContent = '00';
-          return;
+          return { started: true, days: 0, hours: 0, mins: 0 };
         }
         var totalMins = Math.floor(diff / 60000);
-        var days = Math.floor(totalMins / (60 * 24));
-        var hours = Math.floor((totalMins % (60 * 24)) / 60);
-        var mins = totalMins % 60;
-        elDays.textContent = String(days);
-        elHours.textContent = String(hours).padStart(2, '0');
-        elMins.textContent = String(mins).padStart(2, '0');
+        return {
+          started: false,
+          days: Math.floor(totalMins / (60 * 24)),
+          hours: Math.floor((totalMins % (60 * 24)) / 60),
+          mins: totalMins % 60
+        };
       }
-      updateCountdown();
-      setInterval(updateCountdown, 30000);
+
+      function renderCountdown(isInitial) {
+        var cd = computeCountdown();
+        if (cd.started) {
+          elHead.textContent = '北海道雪國旅程已展開';
+        }
+        var dStr = String(cd.days);
+        var hStr = String(cd.hours).padStart(2, '0');
+        var mStr = String(cd.mins).padStart(2, '0');
+
+        if (!isInitial && motionState.enabled) {
+          if (lastCd.d !== null && lastCd.d !== dStr) motionState.pulseCountdownUnit(elDays);
+          if (lastCd.h !== null && lastCd.h !== hStr) motionState.pulseCountdownUnit(elHours);
+          if (lastCd.m !== null && lastCd.m !== mStr) motionState.pulseCountdownUnit(elMins);
+        }
+
+        elDays.textContent = dStr;
+        elHours.textContent = hStr;
+        elMins.textContent = mStr;
+        lastCd = { d: dStr, h: hStr, m: mStr };
+        return cd;
+      }
+
+      renderCountdown(true);
+      setInterval(function () { renderCountdown(false); }, 30000);
 
       /* 2. Day Switcher & Activity Category Filter (no forced scroll jump) */
+      var dayTabsWrap = document.querySelector('.day-tabs');
+      var typeFiltersWrap = document.querySelector('.type-filters');
       var dayTabs = Array.prototype.slice.call(document.querySelectorAll('[data-day-target]'));
       var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cat-filter]'));
       var dayPanels = Array.prototype.slice.call(document.querySelectorAll('.day-panel'));
@@ -2620,7 +2917,7 @@ button {
         cat: 'all'
       };
 
-      function applyView() {
+      function applyView(shouldAnimate) {
         dayTabs.forEach(function (btn) {
           var active = btn.getAttribute('data-day-target') === state.day;
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -2631,12 +2928,14 @@ button {
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
 
+        var visiblePanels = [];
         dayPanels.forEach(function (panel) {
           var dayNum = panel.getAttribute('data-day');
           var showDay = state.day === 'all' || state.day === dayNum;
           panel.hidden = !showDay;
 
           if (showDay) {
+            visiblePanels.push(panel);
             var events = Array.prototype.slice.call(panel.querySelectorAll('.event'));
             var visibleCount = 0;
             events.forEach(function (ev) {
@@ -2648,24 +2947,31 @@ button {
             if (emptyNote) emptyNote.hidden = visibleCount > 0;
           }
         });
+
+        motionState.syncSliders(!shouldAnimate);
+        motionState.onViewChanged(visiblePanels, Boolean(shouldAnimate));
       }
 
       dayTabs.forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.preventDefault();
-          state.day = btn.getAttribute('data-day-target');
-          applyView();
+          var nextDay = btn.getAttribute('data-day-target');
+          if (nextDay === state.day) return;
+          state.day = nextDay;
+          applyView(true);
         });
       });
 
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          state.cat = btn.getAttribute('data-cat-filter');
-          applyView();
+          var nextCat = btn.getAttribute('data-cat-filter');
+          if (nextCat === state.cat) return;
+          state.cat = nextCat;
+          applyView(true);
         });
       });
 
-      applyView();
+      applyView(false);
 
       /* 3. Booking Checklist with localStorage persistence (v2 key) */
       var STORAGE_KEY = 'hokkaido_2027_v2_bookings_v1';
@@ -2678,8 +2984,9 @@ button {
 
       var rows = Array.prototype.slice.call(document.querySelectorAll('[data-book-id]'));
       var progressEl = document.getElementById('booking-progress');
+      var progressBarEl = document.getElementById('booking-progress-bar');
 
-      function syncChecklist() {
+      function syncChecklist(triggeredRow, isChecked) {
         var doneCount = 0;
         rows.forEach(function (row) {
           var box = row.querySelector('input[type="checkbox"]');
@@ -2687,7 +2994,16 @@ button {
           row.classList.toggle('is-done', checked);
           if (checked) doneCount += 1;
         });
+        var ratio = rows.length ? doneCount / rows.length : 0;
+        var allDone = rows.length > 0 && doneCount === rows.length;
         progressEl.textContent = '已完成 ' + doneCount + ' / ' + rows.length + ' 項';
+        progressEl.classList.toggle('is-complete', allDone);
+
+        if (motionState.enabled) {
+          motionState.onChecklistChanged(ratio, allDone, triggeredRow || null, Boolean(isChecked));
+        } else if (progressBarEl) {
+          progressBarEl.style.transform = 'scaleX(' + ratio + ')';
+        }
       }
 
       rows.forEach(function (row) {
@@ -2699,11 +3015,750 @@ button {
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
           } catch (e) {}
-          syncChecklist();
+          syncChecklist(row, box.checked);
         });
       });
 
-      syncChecklist();
+      syncChecklist(null, false);
+
+      /* 4. GSAP Dusk Interactive Motion System */
+      if (!hasGsap) return;
+
+      /* Create sliding pill backdrops for Day Tabs & Type Filters */
+      var daySlider = null;
+      var filterSlider = null;
+      if (dayTabsWrap) {
+        daySlider = document.createElement('span');
+        daySlider.className = 'pill-slider pill-slider--day';
+        daySlider.setAttribute('aria-hidden', 'true');
+        dayTabsWrap.insertBefore(daySlider, dayTabsWrap.firstChild);
+        dayTabsWrap.classList.add('has-slider');
+      }
+      if (typeFiltersWrap) {
+        filterSlider = document.createElement('span');
+        filterSlider.className = 'pill-slider pill-slider--filter';
+        filterSlider.setAttribute('aria-hidden', 'true');
+        typeFiltersWrap.insertBefore(filterSlider, typeFiltersWrap.firstChild);
+        typeFiltersWrap.classList.add('has-slider');
+      }
+
+      /* Inject illuminated progress spine inside each day timeline */
+      var timelines = Array.prototype.slice.call(document.querySelectorAll('.timeline'));
+      timelines.forEach(function (tl) {
+        var fill = document.createElement('span');
+        fill.className = 'timeline__fill';
+        fill.setAttribute('aria-hidden', 'true');
+        tl.insertBefore(fill, tl.firstChild);
+      });
+
+      function moveSlider(sliderEl, targetEl, instant) {
+        if (!sliderEl || !targetEl) return;
+        var vars = {
+          x: targetEl.offsetLeft,
+          width: targetEl.offsetWidth,
+          height: targetEl.offsetHeight,
+          opacity: 1,
+          overwrite: 'auto'
+        };
+        if (instant || !motionState.enabled) {
+          gsap.set(sliderEl, vars);
+        } else {
+          gsap.to(sliderEl, Object.assign({
+            duration: 0.32,
+            ease: 'power3.out'
+          }, vars));
+        }
+      }
+
+      motionState.syncSliders = function (instant) {
+        var activeDayBtn = dayTabsWrap ? dayTabsWrap.querySelector('[aria-selected="true"]') : null;
+        var activeFilterBtn = typeFiltersWrap ? typeFiltersWrap.querySelector('[aria-pressed="true"]') : null;
+        moveSlider(daySlider, activeDayBtn, instant);
+        moveSlider(filterSlider, activeFilterBtn, instant);
+      };
+
+      var mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          allowMotion: '(prefers-reduced-motion: no-preference)',
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+          canHover: '(hover: hover) and (pointer: fine)'
+        },
+        function (context) {
+          var allowMotion = context.conditions.allowMotion;
+          var canHover = context.conditions.canHover;
+          motionState.enabled = allowMotion;
+          motionState.canHover = canHover;
+
+          var cleanupFns = [];
+          var itinerarySTs = [];
+          var activeNavId = null;
+
+          /* Always sync sliding pills & checklist bar cleanly */
+          motionState.syncSliders(true);
+          syncChecklist(null, false);
+
+          if (!allowMotion) {
+            /* Reduced motion: show full timeline spine fill subtly without motion */
+            gsap.set('.timeline__fill', { scaleY: 1, opacity: 0.35 });
+            return function () {
+              motionState.enabled = false;
+            };
+          }
+
+          /* Helpers for checklist & countdown micro-feedback */
+          motionState.pulseCountdownUnit = function (el) {
+            gsap.fromTo(el,
+              { scale: 1.09, color: 'oklch(84% 0.085 274)' },
+              { scale: 1, color: 'oklch(96% 0.006 75)', duration: 0.45, ease: 'power2.out', clearProps: 'color,transform' }
+            );
+          };
+
+          motionState.onChecklistChanged = function (ratio, allDone, triggeredRow, isChecked) {
+            if (progressBarEl) {
+              gsap.to(progressBarEl, {
+                scaleX: ratio,
+                duration: triggeredRow ? 0.5 : 0.7,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+            if (triggeredRow) {
+              gsap.fromTo(progressEl,
+                { scale: 1.07 },
+                { scale: 1, duration: 0.36, ease: 'back.out(2.2)', clearProps: 'transform' }
+              );
+              if (isChecked) {
+                gsap.fromTo(triggeredRow,
+                  { '--shimmer-x': '-120%' },
+                  { '--shimmer-x': '120%', duration: 0.68, ease: 'power2.out' }
+                );
+              }
+              if (allDone && progressBarEl) {
+                gsap.fromTo(progressBarEl,
+                  { filter: 'brightness(1.5)' },
+                  { filter: 'brightness(1)', duration: 0.8, ease: 'power2.out', clearProps: 'filter' }
+                );
+              }
+            }
+          };
+
+          /* 4A. Sticky Nav Elevation, Reading Progress Hairline & Active Chapter Pill */
+          var siteNav = document.querySelector('.site-nav');
+          var navIndicator = document.querySelector('.nav-indicator');
+          var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links .nav-link'));
+
+          function positionNavIndicator(sectionId, instant) {
+            activeNavId = sectionId;
+            var activeLink = null;
+            navLinks.forEach(function (link) {
+              var match = sectionId && link.getAttribute('href') === '#' + sectionId;
+              link.classList.toggle('is-active', Boolean(match));
+              if (match) activeLink = link;
+            });
+            if (!navIndicator) return;
+            if (!activeLink) {
+              gsap.to(navIndicator, { autoAlpha: 0, duration: instant ? 0 : 0.22, overwrite: 'auto' });
+              return;
+            }
+            var targetVars = {
+              x: activeLink.offsetLeft,
+              width: activeLink.offsetWidth,
+              yPercent: -50,
+              autoAlpha: 1,
+              overwrite: 'auto'
+            };
+            if (instant) {
+              gsap.set(navIndicator, targetVars);
+            } else {
+              gsap.to(navIndicator, Object.assign({ duration: 0.36, ease: 'power3.out' }, targetVars));
+            }
+          }
+
+          if (hasST) {
+            gsap.to('.scroll-progress', {
+              scaleX: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: document.documentElement,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.2
+              }
+            });
+
+            ScrollTrigger.create({
+              start: 40,
+              end: 'max',
+              onEnter: function () { if (siteNav) siteNav.classList.add('is-scrolled'); },
+              onLeaveBack: function () { if (siteNav) siteNav.classList.remove('is-scrolled'); }
+            });
+          }
+
+          /* 4B. Hero Entrance Choreography + Live Countdown Count-Up */
+          var heroCd = computeCountdown();
+          var cdProxy = { d: 0, h: 0, m: 0 };
+
+          var heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+          heroTl
+            .from('.hero__media', { scale: 1.06, duration: 1.35, ease: 'power2.out' }, 0)
+            .from('.hero__title', { y: 24, autoAlpha: 0, duration: 0.72, clearProps: 'transform,opacity,visibility' }, 0.06)
+            .from('.hero__lede', { y: 18, autoAlpha: 0, duration: 0.62, clearProps: 'transform,opacity,visibility' }, '<0.09')
+            .from('.hero__actions > *', { y: 14, autoAlpha: 0, duration: 0.54, stagger: 0.08, clearProps: 'transform,opacity,visibility' }, '<0.1')
+            .from('.countdown-board', { y: 26, autoAlpha: 0, scale: 0.985, duration: 0.78, clearProps: 'opacity,visibility,scale' }, 0.14)
+            .to(cdProxy, {
+              d: heroCd.days,
+              h: heroCd.hours,
+              m: heroCd.mins,
+              duration: 1.0,
+              ease: 'power2.out',
+              onUpdate: function () {
+                elDays.textContent = String(Math.round(cdProxy.d));
+                elHours.textContent = String(Math.round(cdProxy.h)).padStart(2, '0');
+                elMins.textContent = String(Math.round(cdProxy.m)).padStart(2, '0');
+              },
+              onComplete: function () {
+                renderCountdown(true);
+              }
+            }, 0.24)
+            .from('.hero-facts__row', { y: 10, autoAlpha: 0, duration: 0.44, stagger: 0.06, clearProps: 'transform,opacity,visibility' }, '-=0.58')
+            .from('.glass-apricot-strip', { y: 10, autoAlpha: 0, duration: 0.44, clearProps: 'transform,opacity,visibility' }, '-=0.3');
+
+          /* 4C. Hero Scroll Parallax & Delicate Ambient Frost Motes (Hero-Only, Auto-Paused Offscreen) */
+          if (hasST) {
+            gsap.to('.hero__media', {
+              yPercent: 9,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+              }
+            });
+
+            gsap.to('.hero__grid', {
+              y: -22,
+              opacity: 0.86,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+              }
+            });
+          }
+
+          var snowContainer = document.querySelector('.hero__snow');
+          var snowTweens = [];
+          if (snowContainer) {
+            var moteCount = canHover ? 18 : 10;
+            var frag = document.createDocumentFragment();
+            for (var i = 0; i < moteCount; i++) {
+              var mote = document.createElement('span');
+              mote.className = 'snow-mote';
+              var size = 2.2 + (i % 4) * 1.1;
+              mote.style.width = size + 'px';
+              mote.style.height = size + 'px';
+              mote.style.left = ((i * 19.3 + 4) % 96) + '%';
+              frag.appendChild(mote);
+
+              var fallDur = 11 + (i % 5) * 3.2;
+              var driftX = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 9);
+              var peakAlpha = 0.16 + (i % 4) * 0.065;
+
+              gsap.set(mote, { y: -16, opacity: 0 });
+              var fallTw = gsap.to(mote, {
+                y: function () { return (snowContainer.offsetHeight || 680) + 24; },
+                duration: fallDur,
+                ease: 'none',
+                repeat: -1,
+                delay: -((i / moteCount) * fallDur)
+              });
+              var swayTw = gsap.to(mote, {
+                x: driftX,
+                duration: 3.4 + (i % 3) * 1.1,
+                ease: 'sine.inOut',
+                yoyo: true,
+                repeat: -1
+              });
+              var fadeTw = gsap.to(mote, {
+                keyframes: [
+                  { opacity: peakAlpha, duration: fallDur * 0.18 },
+                  { opacity: peakAlpha * 0.85, duration: fallDur * 0.62 },
+                  { opacity: 0, duration: fallDur * 0.2 }
+                ],
+                repeat: -1,
+                delay: -((i / moteCount) * fallDur)
+              });
+              snowTweens.push(fallTw, swayTw, fadeTw);
+            }
+            snowContainer.appendChild(frag);
+
+            if (hasST) {
+              ScrollTrigger.create({
+                trigger: '.hero',
+                start: 'top bottom',
+                end: 'bottom top',
+                onLeave: function () { snowTweens.forEach(function (tw) { tw.pause(); }); },
+                onEnterBack: function () { snowTweens.forEach(function (tw) { tw.resume(); }); }
+              });
+            }
+
+            cleanupFns.push(function () {
+              snowTweens.forEach(function (tw) { tw.kill(); });
+              snowContainer.innerHTML = '';
+            });
+          }
+
+          /* 4D. Desktop Pointer Micro-Interactions (gsap.quickTo) */
+          if (canHover) {
+            /* Smoked-glass specular sheen & ultra-subtle 3D tilt on countdown board */
+            var board = document.querySelector('.countdown-board');
+            if (board) {
+              var rotXTo = gsap.quickTo(board, 'rotationX', { duration: 0.55, ease: 'power3.out' });
+              var rotYTo = gsap.quickTo(board, 'rotationY', { duration: 0.55, ease: 'power3.out' });
+              var sheenAlphaTo = gsap.quickTo(board, '--sheen-opacity', { duration: 0.35, ease: 'power2.out' });
+              gsap.set(board, { transformPerspective: 960 });
+
+              var onBoardMove = function (e) {
+                var rect = board.getBoundingClientRect();
+                var px = (e.clientX - rect.left) / rect.width;
+                var py = (e.clientY - rect.top) / rect.height;
+                board.style.setProperty('--sheen-x', (px * 100).toFixed(1) + '%');
+                board.style.setProperty('--sheen-y', (py * 100).toFixed(1) + '%');
+                rotYTo((px - 0.5) * 4.2);
+                rotXTo((0.5 - py) * 4.2);
+                sheenAlphaTo(1);
+              };
+              var onBoardLeave = function () {
+                rotXTo(0);
+                rotYTo(0);
+                sheenAlphaTo(0);
+              };
+              board.addEventListener('pointermove', onBoardMove);
+              board.addEventListener('pointerleave', onBoardLeave);
+              cleanupFns.push(function () {
+                board.removeEventListener('pointermove', onBoardMove);
+                board.removeEventListener('pointerleave', onBoardLeave);
+                gsap.set(board, { clearProps: 'transform' });
+              });
+            }
+
+            /* Restrained magnetic feel on Hero buttons */
+            var heroBtns = Array.prototype.slice.call(document.querySelectorAll('.hero__actions .btn'));
+            heroBtns.forEach(function (btn) {
+              var xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+              var yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+              var onMove = function (e) {
+                var r = btn.getBoundingClientRect();
+                var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+                var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+                xTo(dx * 4.5);
+                yTo(dy * 3.5);
+              };
+              var onLeave = function () {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.55)', overwrite: 'auto' });
+              };
+              btn.addEventListener('pointermove', onMove);
+              btn.addEventListener('pointerleave', onLeave);
+              cleanupFns.push(function () {
+                btn.removeEventListener('pointermove', onMove);
+                btn.removeEventListener('pointerleave', onLeave);
+                gsap.set(btn, { clearProps: 'transform' });
+              });
+            });
+
+            /* Flight cards subtle lift & airplane icon glide */
+            var flightCards = Array.prototype.slice.call(document.querySelectorAll('.flight-card'));
+            flightCards.forEach(function (card) {
+              var ico = card.querySelector('.flight-card__tag .ico');
+              var onEnter = function () {
+                gsap.to(card, { y: -4, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+                if (ico) gsap.to(ico, { x: 4, y: -2, duration: 0.32, ease: 'power2.out', overwrite: 'auto' });
+              };
+              var onLeave = function () {
+                gsap.to(card, { y: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+                if (ico) gsap.to(ico, { x: 0, y: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+              };
+              card.addEventListener('pointerenter', onEnter);
+              card.addEventListener('pointerleave', onLeave);
+              cleanupFns.push(function () {
+                card.removeEventListener('pointerenter', onEnter);
+                card.removeEventListener('pointerleave', onLeave);
+              });
+            });
+
+            /* Timeline event hover -> corresponding node subtly scales */
+            var allEvents = Array.prototype.slice.call(document.querySelectorAll('.event'));
+            allEvents.forEach(function (ev) {
+              var node = ev.querySelector('.event__node');
+              if (!node) return;
+              var onEnter = function () {
+                gsap.to(node, { scale: 1.09, duration: 0.26, ease: 'power2.out', overwrite: 'auto' });
+              };
+              var onLeave = function () {
+                gsap.to(node, { scale: 1, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+              };
+              ev.addEventListener('pointerenter', onEnter);
+              ev.addEventListener('pointerleave', onLeave);
+              cleanupFns.push(function () {
+                ev.removeEventListener('pointerenter', onEnter);
+                ev.removeEventListener('pointerleave', onLeave);
+              });
+            });
+
+            /* Map link pin gentle lift */
+            var mapLinks = Array.prototype.slice.call(document.querySelectorAll('.map-link'));
+            mapLinks.forEach(function (link) {
+              var pin = link.querySelector('.ico');
+              if (!pin) return;
+              var onEnter = function () {
+                gsap.to(pin, { y: -2, scale: 1.1, duration: 0.22, ease: 'power2.out', overwrite: 'auto' });
+              };
+              var onLeave = function () {
+                gsap.to(pin, { y: 0, scale: 1, duration: 0.24, ease: 'power2.out', overwrite: 'auto' });
+              };
+              link.addEventListener('pointerenter', onEnter);
+              link.addEventListener('pointerleave', onLeave);
+              cleanupFns.push(function () {
+                link.removeEventListener('pointerenter', onEnter);
+                link.removeEventListener('pointerleave', onLeave);
+              });
+            });
+
+            /* Tip cards subtle lift */
+            var tipCards = Array.prototype.slice.call(document.querySelectorAll('.tip-card'));
+            tipCards.forEach(function (card) {
+              var onEnter = function () {
+                gsap.to(card, { y: -4, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+              };
+              var onLeave = function () {
+                gsap.to(card, { y: 0, duration: 0.32, ease: 'power2.out', overwrite: 'auto' });
+              };
+              card.addEventListener('pointerenter', onEnter);
+              card.addEventListener('pointerleave', onLeave);
+              cleanupFns.push(function () {
+                card.removeEventListener('pointerenter', onEnter);
+                card.removeEventListener('pointerleave', onLeave);
+              });
+            });
+          }
+
+          /* 4E. Top-to-Bottom Section Scroll Choreography */
+          function rebuildItineraryScrollTriggers(visiblePanels, animateEntrance) {
+            /* Clean up prior itinerary triggers & their linked animations */
+            itinerarySTs.forEach(function (st) {
+              if (st.animation) st.animation.kill();
+              st.kill();
+            });
+            itinerarySTs = [];
+            gsap.killTweensOf('.day-panel .timeline__fill');
+            gsap.set('.day-panel .event', { clearProps: 'transform,opacity,visibility' });
+            gsap.set('.day-panel .day-banner', { clearProps: 'transform,opacity,visibility' });
+            gsap.set('.day-panel[hidden] .timeline__fill', { scaleY: 0, opacity: 0 });
+
+            var isAllDays = state.day === 'all';
+
+            visiblePanels.forEach(function (panel, panelIdx) {
+              var banner = panel.querySelector('.day-banner');
+              var timeline = panel.querySelector('.timeline');
+              var fill = timeline ? timeline.querySelector('.timeline__fill') : null;
+              var visibleEvents = Array.prototype.slice.call(panel.querySelectorAll('.event:not([hidden])'));
+
+              gsap.killTweensOf(visibleEvents);
+              if (banner) gsap.killTweensOf(banner);
+
+              /* Animate entrance cleanly when switching tabs/filters (zero scroll jump) */
+              if (animateEntrance) {
+                if (!isAllDays || panelIdx === 0) {
+                  if (banner) {
+                    gsap.fromTo(banner,
+                      { y: 12, opacity: 0 },
+                      { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out', clearProps: 'transform,opacity' }
+                    );
+                  }
+                  if (visibleEvents.length) {
+                    var nodes = visibleEvents.map(function (ev) { return ev.querySelector('.event__node'); }).filter(Boolean);
+                    gsap.fromTo(visibleEvents,
+                      { y: 20, opacity: 0 },
+                      {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.48,
+                        stagger: 0.048,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity'
+                      }
+                    );
+                    if (nodes.length) {
+                      gsap.fromTo(nodes,
+                        { scale: 0.72 },
+                        { scale: 1, duration: 0.45, stagger: 0.048, ease: 'back.out(1.8)', clearProps: 'transform' }
+                      );
+                    }
+                  }
+                } else if (hasST) {
+                  /* Lower panels in "All Days" mode reveal on scroll */
+                  if (banner) {
+                    var bTw = gsap.from(banner, {
+                      y: 18,
+                      opacity: 0,
+                      duration: 0.5,
+                      ease: 'power3.out',
+                      clearProps: 'transform,opacity',
+                      scrollTrigger: { trigger: banner, start: 'top 88%', once: true }
+                    });
+                    if (bTw.scrollTrigger) itinerarySTs.push(bTw.scrollTrigger);
+                  }
+                  if (visibleEvents.length) {
+                    gsap.set(visibleEvents, { y: 20, opacity: 0 });
+                    var batched = ScrollTrigger.batch(visibleEvents, {
+                      start: 'top 90%',
+                      once: true,
+                      onEnter: function (batch) {
+                        gsap.to(batch, {
+                          y: 0,
+                          opacity: 1,
+                          duration: 0.5,
+                          stagger: 0.06,
+                          ease: 'power3.out',
+                          clearProps: 'transform,opacity'
+                        });
+                      }
+                    });
+                    itinerarySTs = itinerarySTs.concat(batched);
+                  }
+                }
+              }
+
+              /* Scroll-lit spine & reading-zone node glow */
+              if (fill) {
+                if (visibleEvents.length <= 1) {
+                  gsap.set(fill, { scaleY: 0, opacity: 0 });
+                } else if (hasST) {
+                  gsap.set(fill, { opacity: 1, scaleY: 0 });
+                  var scaleYTo = gsap.quickTo(fill, 'scaleY', { duration: 0.28, ease: 'power2.out' });
+                  var spineST = ScrollTrigger.create({
+                    trigger: timeline,
+                    start: 'top 66%',
+                    end: 'bottom 58%',
+                    invalidateOnRefresh: true,
+                    onUpdate: function (self) {
+                      scaleYTo(self.progress);
+                    },
+                    onRefresh: function (self) {
+                      gsap.set(fill, { scaleY: self.progress });
+                    }
+                  });
+                  itinerarySTs.push(spineST);
+                }
+              }
+
+              if (hasST) {
+                visibleEvents.forEach(function (ev) {
+                  var readST = ScrollTrigger.create({
+                    trigger: ev,
+                    start: 'top 62%',
+                    end: 'bottom 34%',
+                    toggleClass: 'is-reading'
+                  });
+                  itinerarySTs.push(readST);
+                });
+              }
+            });
+
+            if (hasST) {
+              ScrollTrigger.refresh();
+              requestAnimationFrame(function () {
+                ScrollTrigger.refresh();
+              });
+            }
+          }
+
+          motionState.onViewChanged = function (visiblePanels, shouldAnimate) {
+            rebuildItineraryScrollTriggers(visiblePanels, shouldAnimate);
+          };
+
+          if (hasST) {
+            /* #flights reveals */
+            gsap.from('#flights .section__head', {
+              y: 22,
+              opacity: 0,
+              duration: 0.62,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: '#flights', start: 'top 84%', once: true }
+            });
+
+            gsap.from('#flights .flight-card', {
+              y: 28,
+              opacity: 0,
+              duration: 0.65,
+              stagger: 0.12,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: '#flights .flight-grid', start: 'top 84%', once: true }
+            });
+
+            gsap.from('#flights .base-strip__item', {
+              y: 18,
+              opacity: 0,
+              duration: 0.56,
+              stagger: 0.09,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: '#flights .base-strip', start: 'top 88%', once: true }
+            });
+
+            /* #itinerary header & initial Day 1 scroll reveals */
+            gsap.from('#itinerary .section__head', {
+              y: 22,
+              opacity: 0,
+              duration: 0.62,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: '#itinerary', start: 'top 84%', once: true }
+            });
+
+            var initialVisiblePanels = dayPanels.filter(function (p) { return !p.hidden; });
+            rebuildItineraryScrollTriggers(initialVisiblePanels, false);
+            initialVisiblePanels.forEach(function (panel) {
+              var evs = Array.prototype.slice.call(panel.querySelectorAll('.event:not([hidden])'));
+              if (evs.length) {
+                gsap.set(evs, { y: 22, opacity: 0 });
+                var initBatch = ScrollTrigger.batch(evs, {
+                  start: 'top 88%',
+                  once: true,
+                  onEnter: function (batch) {
+                    gsap.to(batch, {
+                      y: 0,
+                      opacity: 1,
+                      duration: 0.55,
+                      stagger: 0.07,
+                      ease: 'power3.out',
+                      clearProps: 'transform,opacity'
+                    });
+                    var nodes = batch.map(function (ev) { return ev.querySelector('.event__node'); }).filter(Boolean);
+                    if (nodes.length) {
+                      gsap.fromTo(nodes,
+                        { scale: 0.74 },
+                        { scale: 1, duration: 0.48, stagger: 0.07, ease: 'back.out(1.7)', clearProps: 'transform' }
+                      );
+                    }
+                  }
+                });
+                itinerarySTs = itinerarySTs.concat(initBatch);
+              }
+            });
+
+            /* #bookings reveals */
+            gsap.from('#bookings .section__head', {
+              y: 22,
+              opacity: 0,
+              duration: 0.62,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: '#bookings', start: 'top 84%', once: true }
+            });
+
+            var checkRows = Array.prototype.slice.call(document.querySelectorAll('#booking-list .check-row'));
+            if (checkRows.length) {
+              gsap.set(checkRows, { y: 16, opacity: 0 });
+              ScrollTrigger.batch(checkRows, {
+                start: 'top 90%',
+                once: true,
+                onEnter: function (batch) {
+                  gsap.to(batch, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.48,
+                    stagger: 0.05,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity'
+                  });
+                }
+              });
+            }
+
+            /* #reminders reveals */
+            gsap.from('#reminders .section__head', {
+              y: 22,
+              opacity: 0,
+              duration: 0.62,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: '#reminders', start: 'top 84%', once: true }
+            });
+
+            var tipCardList = Array.prototype.slice.call(document.querySelectorAll('#reminders .tip-card'));
+            if (tipCardList.length) {
+              gsap.set(tipCardList, { y: 24, opacity: 0 });
+              ScrollTrigger.batch(tipCardList, {
+                start: 'top 88%',
+                once: true,
+                onEnter: function (batch) {
+                  gsap.to(batch, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.58,
+                    stagger: 0.09,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity'
+                  });
+                }
+              });
+            }
+
+            /* Active Nav Chapter Spy (created after page layout triggers) */
+            var sectionIds = ['flights', 'itinerary', 'bookings', 'reminders'];
+            sectionIds.forEach(function (id, idx) {
+              var sec = document.getElementById(id);
+              if (!sec) return;
+              ScrollTrigger.create({
+                trigger: sec,
+                start: 'top 42%',
+                end: 'bottom 42%',
+                onEnter: function () { positionNavIndicator(id, false); },
+                onEnterBack: function () { positionNavIndicator(id, false); },
+                onLeaveBack: function () {
+                  if (idx === 0) positionNavIndicator(null, false);
+                }
+              });
+            });
+          }
+
+          /* Keep sliders & nav indicator aligned on resize / font load */
+          var resizeTimer = null;
+          var onResize = function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+              motionState.syncSliders(true);
+              if (activeNavId) positionNavIndicator(activeNavId, true);
+            }, 120);
+          };
+          window.addEventListener('resize', onResize, { passive: true });
+          cleanupFns.push(function () {
+            window.removeEventListener('resize', onResize);
+            itinerarySTs.forEach(function (st) { st.kill(); });
+          });
+
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+              motionState.syncSliders(true);
+              if (activeNavId) positionNavIndicator(activeNavId, true);
+              if (hasST) ScrollTrigger.refresh();
+            });
+          }
+
+          return function () {
+            cleanupFns.forEach(function (fn) { fn(); });
+            motionState.enabled = false;
+          };
+        }
+      );
     })();
   </script>
 </body>
