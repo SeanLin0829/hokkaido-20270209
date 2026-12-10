@@ -1864,7 +1864,7 @@ button {
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">6 天 5 夜每日行程</h2>
-          <p class="section__sub">含冬季門到門交通時間與精確班次，切換日期或依活動類型篩選皆不中斷捲動位置。</p>
+          <p class="section__sub">含冬季門到門交通時間與精確班次；切換日期會定位至當日行程，篩選活動則保留目前位置。</p>
         </div>
       </div>
 
@@ -3087,8 +3087,10 @@ button {
       renderCountdown(true);
       setInterval(function () { renderCountdown(false); }, 30000);
 
-      /* 2. Day Switcher & Activity Category Filter (no forced scroll jump) */
+      /* 2. 日期切換與活動分類篩選 */
       var dayTabsWrap = document.querySelector('.day-tabs');
+      var itineraryControls = document.querySelector('.itinerary-controls');
+      var siteNav = document.querySelector('.site-nav');
       var typeFiltersWrap = document.querySelector('.type-filters');
       var dayTabs = Array.prototype.slice.call(document.querySelectorAll('[data-day-target]'));
       var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cat-filter]'));
@@ -3134,6 +3136,15 @@ button {
         motionState.onViewChanged(visiblePanels, Boolean(shouldAnimate));
       }
 
+      function scrollToSelectedItinerary() {
+        var targetPanel = state.day === 'all' ? dayPanels[0] : document.getElementById('day-' + state.day);
+        if (!itineraryControls || !targetPanel) return;
+        var navHeight = siteNav ? siteNav.getBoundingClientRect().height : 0;
+        var top = window.pageYOffset + targetPanel.getBoundingClientRect().top - navHeight - itineraryControls.getBoundingClientRect().height;
+        var behavior = (reduceMotionMQ && reduceMotionMQ.matches) ? 'auto' : 'smooth';
+        window.scrollTo({ top: Math.max(0, top), behavior: behavior });
+      }
+
       dayTabs.forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.preventDefault();
@@ -3141,6 +3152,9 @@ button {
           if (nextDay === state.day) return;
           state.day = nextDay;
           applyView(true);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(scrollToSelectedItinerary);
+          });
         });
       });
 
